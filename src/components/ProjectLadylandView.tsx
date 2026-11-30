@@ -434,7 +434,7 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
                   </div>
                 </div>
 
-                <h1 className="font-space text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#ffb0cd] to-[#00dbe9] drop-shadow-[0_0_15px_rgba(255,255,255,0.3)] leading-tight">
+                <h1 className="font-space text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.25)] leading-tight">
                   {TRANSLATIONS.hero_title[lang]}
                 </h1>
 
@@ -631,7 +631,7 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
               </p>
               {/* Bengali Poem Card */}
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 font-serif-editorial text-center shadow-lg">
-                <p className="text-xl md:text-2xl italic leading-relaxed text-transparent bg-clip-text bg-gradient-to-r from-[#b9c3ff] via-[#00dbe9] to-[#ffb0cd] animate-pulse">
+                <p className="text-xl md:text-2xl italic leading-relaxed text-white/95">
                   সুলতানা দেখেন স্বপ্নে নারীর-ও ক্ষমতা,<br />
                   পুরুষ থাকে ঘরে বন্দী, মনে বড় ব্যথা।<br />
                   শতবছর পরে চলেন নতুন করে দেখি<br />
@@ -855,7 +855,7 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
 
 
         {/* 4. Literary Roots (Sultana's Dream 1905) */}
-        <section id="section-literary" className="glass-panel p-8 md:p-12 rounded-3xl border-l-4 border-l-[#00dbe9]">
+        <section id="section-literary" className="glass-panel p-8 md:p-12 rounded-3xl border border-[#00dbe9]/25 bg-[#00dbe9]/[0.03]">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
             <div className="lg:col-span-1">
               <div className="aspect-[3/4] bg-[#11131d] rounded-2xl shadow-2xl relative overflow-hidden p-6 border border-white/10 flex flex-col justify-end">
