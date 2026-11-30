@@ -389,7 +389,7 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
         {/* Section 1: Hero Image */}
         <section className="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0a0c16]">
           <img
-            src="/images/ladyland/tickify-ticket-head.jpg"
+            src="/images/ladyland/ladyland-preview.jpg"
             alt="Project Ladyland 2026 - HerStory Foundation"
             className="w-full h-auto object-contain mx-auto block"
           />
