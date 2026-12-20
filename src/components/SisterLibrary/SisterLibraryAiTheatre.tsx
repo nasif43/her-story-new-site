@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { Volume2, VolumeX, Play, Pause, RotateCcw } from "lucide-react";
 import { SisterSubPage } from "./SisterLibraryHub";
 
 interface SisterLibraryAiTheatreProps {
@@ -10,8 +11,69 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
   onBack,
   onNavigate,
 }) => {
+  const jingleRef = useRef<HTMLAudioElement | null>(null);
+  const [jinglePlaying, setJinglePlaying] = useState(false);
+  const [jingleLoop, setJingleLoop] = useState(true);
+  const [jingleMuted, setJingleMuted] = useState(false);
+  const [jingleTime, setJingleTime] = useState(0);
+  const [jingleDuration, setJingleDuration] = useState(0);
+
+  useEffect(() => {
+    const audio = jingleRef.current;
+    if (!audio) return;
+    const onPlay = () => setJinglePlaying(true);
+    const onPause = () => setJinglePlaying(false);
+    const onEnded = () => setJinglePlaying(false);
+    const onTimeUpdate = () => setJingleTime(audio.currentTime);
+    const onLoaded = () => setJingleDuration(audio.duration || 0);
+
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("ended", onEnded);
+    audio.addEventListener("timeupdate", onTimeUpdate);
+    audio.addEventListener("loadedmetadata", onLoaded);
+    return () => {
+      audio.pause();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("timeupdate", onTimeUpdate);
+      audio.removeEventListener("loadedmetadata", onLoaded);
+    };
+  }, []);
+
+  const toggleJingle = () => {
+    const audio = jingleRef.current;
+    if (!audio) return;
+    if (jinglePlaying) {
+      audio.pause();
+    } else {
+      audio.play().catch((err) => console.warn("Audio playback blocked:", err));
+    }
+  };
+
+  const toggleMute = () => {
+    const audio = jingleRef.current;
+    if (!audio) return;
+    audio.muted = !jingleMuted;
+    setJingleMuted(!jingleMuted);
+  };
+
+  const formatTime = (s: number) => {
+    if (!Number.isFinite(s) || s <= 0) return "0:00";
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec < 10 ? "0" : ""}${sec}`;
+  };
+
   return (
     <div className="w-full bg-[#0c0d10] text-[#f4f0e7] font-serif-editorial min-h-screen">
+      <audio
+        ref={jingleRef}
+        src="/audio/ai-theatre-jingle-reverb-dystopia.mp3"
+        loop={jingleLoop}
+        preload="metadata"
+      />
       <main className="w-full max-w-max-content-width mx-auto px-4 md:px-gutter-desktop pt-8">
         <div className="flex flex-col w-full relative">
           {/* Section 0: Primary Cinematic Video Showcase */}
@@ -30,12 +92,55 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                 />
               </div>
 
-              <div className="px-4 py-2.5 bg-black/80 border-t border-white/10 flex items-center justify-between font-label-code text-[11px] text-[#c8cde0]">
+              <div className="px-4 py-2.5 bg-black/80 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 font-label-code text-[11px] text-[#c8cde0]">
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-riso-pink inline-block animate-pulse" />
                   FEED: STEREO NEURAL RESYNTHESIS — COMMISSIONED RECORDING
                 </span>
-                <span className="hidden sm:inline font-mono text-[10px] text-white/60">CH. 01 / 02 [SURROUND ENCODE]</span>
+
+                {/* Show Jingle Player ("Reverb Dystopia") */}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleJingle}
+                    className={`min-h-[34px] px-3 py-1 rounded-xs border text-[11px] font-label-code font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      jinglePlaying
+                        ? "bg-riso-pink text-white border-riso-pink"
+                        : "bg-[#151722] text-[#f4f0e7] border-white/20 hover:border-riso-pink hover:text-white"
+                    }`}
+                    aria-label={jinglePlaying ? "Pause AI Theatre Jingle" : "Play AI Theatre Jingle"}
+                  >
+                    {jinglePlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                    <span>{jinglePlaying ? "Playing: Reverb Dystopia" : "Play Jingle: Reverb Dystopia"}</span>
+                    <span className="text-[10px] opacity-80 tabular-nums">
+                      {formatTime(jingleTime)}/{formatTime(jingleDuration || 21)}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setJingleLoop((prev) => !prev)}
+                    title={jingleLoop ? "Loop enabled" : "Loop disabled"}
+                    aria-label="Toggle jingle loop"
+                    className={`min-h-[34px] min-w-[34px] flex items-center justify-center rounded-xs border transition-colors cursor-pointer ${
+                      jingleLoop
+                        ? "bg-white/10 border-marigold-ochre/60 text-marigold-ochre"
+                        : "bg-[#151722] border-white/15 text-white/50 hover:text-white"
+                    }`}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    title={jingleMuted ? "Unmute jingle" : "Mute jingle"}
+                    aria-label={jingleMuted ? "Unmute jingle" : "Mute jingle"}
+                    className="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-xs border bg-[#151722] border-white/15 text-white/80 hover:text-white hover:border-white/40 transition-colors cursor-pointer"
+                  >
+                    {jingleMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
               </div>
 
               <div className="p-4 sm:p-space-lg bg-[#0d0e14]/95 backdrop-blur-md grid grid-cols-1 lg:grid-cols-12 gap-space-md items-center border-t border-white/10">
@@ -54,7 +159,7 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                 </div>
                 <div className="col-span-12 lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-space-xs justify-end">
                   <a
-                    className="flex items-center justify-center gap-space-xs px-space-md py-space-xs bg-riso-pink text-white font-label-code text-label-code font-bold uppercase rounded-xs shadow-[2px_2px_0px_#ffffff] hover:bg-[#e10080] transition-colors"
+                    className="min-h-[44px] flex items-center justify-center gap-space-xs px-space-md py-space-xs bg-riso-pink text-white font-label-code text-label-code font-bold uppercase rounded-xs shadow-[2px_2px_0px_#ffffff] hover:bg-[#e10080] transition-colors"
                     href="#score-archive"
                   >
                     Explore Performance Archive ↓
@@ -170,7 +275,7 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                         href="/videos/ai-theatre-node2.mp4"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-marigold-ochre hover:underline inline-flex items-center gap-1 font-label-code"
+                        className="min-h-[44px] py-1 text-xs text-marigold-ochre hover:underline inline-flex items-center gap-1 font-label-code"
                       >
                         Stream Full Quality Recording ↗
                       </a>
@@ -182,7 +287,7 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
           </section>
 
           {/* Section 2: Collective Covenant */}
-          <section className="w-full py-space-xl border-t border-white/10 mb-space-2xl">
+          <section className="w-full py-space-xl border-t border-white/10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
               <div className="col-span-12 lg:col-span-7 space-y-space-md">
                 <div className="inline-flex items-center gap-space-2xs px-space-xs py-space-3xs bg-[#191d29] rounded border border-white/15">
@@ -192,7 +297,7 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                   </span>
                 </div>
                 <h2 className="font-headline-lg text-headline-lg text-surface-bright font-serif">
-                  Measuring the Temprature in the Room
+                  Measuring the Temperature in the Room
                 </h2>
                 <p className="font-body-md text-body-md text-[#c8cde0] leading-relaxed font-serif-editorial">
                   As the lines between our online and offline lives blur, the impact of hybrid existence is mediated by gender and orientation. Moral policing, consent beyond the physical, and image agency are hot topics discussed in the forum.
@@ -259,6 +364,140 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                       Interactive bots, audience votes, and scripted chaos exploring AI intimacy.
                     </p>
                   </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 3: 2-Column Production Credit Lines */}
+          <section className="w-full py-space-xl border-t border-white/10 mb-space-2xl" id="credit-lines">
+            <div className="mb-space-lg">
+              <h2 className="font-headline-lg text-headline-lg text-surface-bright font-serif">
+                Production Credits
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+              {/* Column 1: MAFIA BOYFRIEND CREDIT LINE */}
+              <div className="rounded-lg bg-[#0f1017] border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                    <h3 className="font-headline-sm text-headline-sm text-surface-bright font-serif">
+                      Mafia Boyfriend Credit Line
+                    </h3>
+                    <span className="font-label-code text-[10px] text-riso-pink bg-riso-pink/15 px-2 py-0.5 rounded border border-riso-pink/40 font-bold uppercase tracking-wider shrink-0">
+                      NODE // 01
+                    </span>
+                  </div>
+
+                  <div className="space-y-5 text-sm">
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-riso-pink font-bold mb-1.5">
+                        Created By
+                      </h4>
+                      <p className="text-[#f4f0e7] font-serif-editorial text-base">
+                        Katerina Don for Sister Library (Dhaka)
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-marigold-ochre font-bold mb-2">
+                        Human Cast
+                      </h4>
+                      <ul className="space-y-1.5 text-[#d8dce8] font-serif-editorial text-base">
+                        <li><strong className="text-white font-semibold">Anbarin Parisa Swadhinata</strong> as Mim</li>
+                        <li><strong className="text-white font-semibold">Omar F Ahmed</strong> as Russel</li>
+                        <li><strong className="text-white font-semibold">Neo</strong> as Azfar</li>
+                        <li><strong className="text-white font-semibold">Chenoa Chowdhury</strong> as Mim&rsquo;s Mother</li>
+                        <li><strong className="text-white font-semibold">Mohsin Riajul Islam Khan</strong> as Mim&rsquo;s Father</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-riso-pink font-bold mb-2">
+                        Creators of AI Mafia BF
+                      </h4>
+                      <ul className="space-y-1.5 text-[#d8dce8] font-serif-editorial text-base">
+                        <li><strong className="text-white font-semibold">Abrar Shams Chowdhury</strong> created the body and the animations</li>
+                        <li><strong className="text-white font-semibold">Muhtasim Hossain</strong> created the mind</li>
+                        <li><strong className="text-white font-semibold">Hasnain Hossain</strong> created the heart</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/10">
+                  <h4 className="font-label-code text-[11px] uppercase tracking-widest text-white/60 font-bold mb-1">
+                    Supported By
+                  </h4>
+                  <p className="font-label-code text-xs text-[#f4f0e7] tracking-wide">
+                    Sister Library | Goethe-Institut | HerStory Foundation
+                  </p>
+                </div>
+              </div>
+
+              {/* Column 2: MY AI BFF CREDIT LINE */}
+              <div className="rounded-lg bg-[#0f1017] border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                    <h3 className="font-headline-sm text-headline-sm text-surface-bright font-serif">
+                      My AI BFF Credit Line
+                    </h3>
+                    <span className="font-label-code text-[10px] text-marigold-ochre bg-white/10 px-2 py-0.5 rounded border border-white/15 font-bold uppercase tracking-wider shrink-0">
+                      NODE // 02
+                    </span>
+                  </div>
+
+                  <div className="space-y-5 text-sm">
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-marigold-ochre font-bold mb-1.5">
+                        Created By
+                      </h4>
+                      <p className="text-[#f4f0e7] font-serif-editorial text-base">
+                        Katerina Don for Sister Library (Dhaka)
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-riso-pink font-bold mb-2">
+                        Human Cast
+                      </h4>
+                      <ul className="space-y-1.5 text-[#d8dce8] font-serif-editorial text-base">
+                        <li><strong className="text-white font-semibold">Rasha</strong> as Shihab</li>
+                        <li><strong className="text-white font-semibold">Sasha</strong> as Cousin</li>
+                        <li><strong className="text-white font-semibold">Tasniad Shaolin Priyota</strong> as Mom</li>
+                        <li><strong className="text-white font-semibold">Zareen Subah</strong> as Crush</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-marigold-ochre font-bold mb-2">
+                        Creators of AI BFF
+                      </h4>
+                      <ul className="space-y-1.5 text-[#d8dce8] font-serif-editorial text-base">
+                        <li><strong className="text-white font-semibold">Abrar Shams Chowdhury</strong> created the body and the animations</li>
+                        <li><strong className="text-white font-semibold">Muhtasim Hossain</strong> created the mind</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-label-code text-[11px] uppercase tracking-widest text-riso-pink font-bold mb-1.5">
+                        Music By
+                      </h4>
+                      <p className="text-[#f4f0e7] font-serif-editorial text-base">
+                        <strong className="text-white font-semibold">Shafrin Islam</strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/10">
+                  <h4 className="font-label-code text-[11px] uppercase tracking-widest text-white/60 font-bold mb-1">
+                    Supported By
+                  </h4>
+                  <p className="font-label-code text-xs text-[#f4f0e7] tracking-wide">
+                    Sister Library | Goethe-Institut | HerStory Foundation
+                  </p>
                 </div>
               </div>
             </div>

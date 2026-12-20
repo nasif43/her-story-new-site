@@ -1180,7 +1180,8 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
                   </li>
                   <li>
                     <span className="text-white/60 text-[10px] uppercase font-space block">{TRANSLATIONS.co_producer[lang]}</span>
-                    <strong className="text-white">{TRANSLATIONS.person_sohan[lang]}</strong>
+                    <strong className="text-white block">{TRANSLATIONS.person_risana[lang]}</strong>
+                    <strong className="text-white block mt-1">{TRANSLATIONS.person_sohan[lang]}</strong>
                   </li>
                 </ul>
               </div>

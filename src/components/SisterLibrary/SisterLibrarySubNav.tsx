@@ -67,20 +67,44 @@ export const SisterLibrarySubNav: React.FC<SisterLibrarySubNavProps> = ({
               </button>
             )}
 
-            {/* SISTER LIBRARY Wordmark */}
+            {/* HerStory & Goethe-Institut Double Logo + Sister Library Pink Logo + (Dhaka) */}
             <button
               onClick={() => {
                 onNavigate("hub");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="flex items-center space-x-2 text-left cursor-pointer group min-h-[44px] shrink-0"
+              className="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer group min-h-[44px] shrink-0"
+              aria-label="Sister Library (Dhaka) — HerStory Foundation & Goethe-Institut"
             >
               <span
-                className={`font-display-hero text-xl sm:text-2xl md:text-3xl font-bold tracking-tight leading-none group-hover:text-[#ff1493] transition-colors ${
-                  isDark ? "text-white" : "text-on-surface"
+                className={`inline-flex items-center shrink-0 transition-transform group-hover:scale-[1.02] ${
+                  isDark
+                    ? "bg-[#fdf9ef] px-2 py-1 rounded-xs border border-white/15"
+                    : ""
                 }`}
               >
-                Sister Library (Dhaka)
+                <img
+                  src="/images/sister-library/hsf-gi-logo.png"
+                  alt="HerStory Foundation & Goethe-Institut"
+                  className="h-8 sm:h-9 md:h-10 w-auto object-contain block"
+                />
+              </span>
+
+              <span className="flex items-baseline gap-1.5 sm:gap-2">
+                <img
+                  src="/images/sister-library/sister-library-pink-logo.png"
+                  alt="Sister Library"
+                  className="h-7 sm:h-8 md:h-9 w-auto object-contain block translate-y-0.5 transition-transform group-hover:scale-[1.02]"
+                />
+                <span
+                  className={`font-display-hero text-lg sm:text-xl md:text-2xl font-bold tracking-tight leading-none transition-colors ${
+                    isDark
+                      ? "text-white group-hover:text-[#ff69b4]"
+                      : "text-on-surface group-hover:text-[#ff1493]"
+                  }`}
+                >
+                  (Dhaka)
+                </span>
               </span>
             </button>
           </div>
@@ -106,7 +130,7 @@ export const SisterLibrarySubNav: React.FC<SisterLibrarySubNavProps> = ({
                 placeholder="Search the Library Archive"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className={`w-full sm:w-44 md:w-56 lg:w-64 max-w-full min-h-[40px] px-3 py-1.5 pl-8 border rounded-xs text-xs font-label-code focus:outline-none focus:border-[#ff1493] transition-colors ${
+                className={`w-full sm:w-44 md:w-56 lg:w-64 max-w-full min-h-[44px] px-3 py-1.5 pl-8 border rounded-xs text-base sm:text-xs font-label-code focus:outline-none focus:border-[#ff1493] transition-colors ${
                   isDark
                     ? "bg-[#14161d] border-white/40 text-white placeholder:text-white/70"
                     : "bg-[#ffffff] border-on-surface/30 text-on-surface placeholder:text-outline"
@@ -125,7 +149,7 @@ export const SisterLibrarySubNav: React.FC<SisterLibrarySubNavProps> = ({
               onNavigate("reading-community");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="min-h-[40px] px-3 sm:px-4 py-2 bg-[#ff1493] text-[#1c1c16] font-label-code text-xs font-black uppercase tracking-wider border-2 border-on-surface block-shadow-sm hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center shrink-0"
+            className="min-h-[44px] px-3.5 sm:px-4 py-2 bg-[#ff1493] text-[#1c1c16] font-label-code text-xs font-black uppercase tracking-wider border-2 border-on-surface block-shadow-sm hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center shrink-0"
           >
             <span className="hidden sm:inline">Pink Shelf Visit</span>
             <span className="sm:hidden">Pink Shelf</span>
