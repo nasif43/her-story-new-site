@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { PhotoCarousel } from './Carousel';
+import { PhotoCarousel, CarouselImage } from './Carousel';
 import { TRANSLATIONS } from '../data/translations';
+import { LADYLAND_CONFIG } from '../config/ladylandConfig';
 import {
   Calendar,
   MapPin,
@@ -42,6 +43,24 @@ interface ProjectLadylandViewProps {
   lang?: 'EN' | 'BN';
   onSetLang?: (lang: 'EN' | 'BN') => void;
 }
+
+const GALLERY_IMAGES: CarouselImage[] = [
+  ...Array.from({ length: 2 }, (_, i) => ({
+    src: `/images/carousel/postshow/rajib-halder-${i + 1}.jpg`,
+    credit: 'Rajib Halder / HerStory Foundation',
+    alt: `Project Ladyland 2026 performance photograph by Rajib Halder (${i + 1})`
+  })),
+  ...Array.from({ length: 7 }, (_, i) => ({
+    src: `/images/carousel/postshow/pawa-alam-chowra-${i + 1}.jpg`,
+    credit: 'Pawa Alam Chowra / HerStory Foundation',
+    alt: `Project Ladyland 2026 performance photograph by Pawa Alam Chowra (${i + 1})`
+  })),
+  ...Array.from({ length: 25 }, (_, i) => ({
+    src: `/images/carousel/Project Ladyland 2026_PC Shadab Shahrokh Hai for HerStory Foundation_${i + 1}.jpg`,
+    credit: 'Shadab Shahrokh Hai / HerStory Foundation',
+    alt: `Project Ladyland 2026 performance photograph by Shadab Shahrokh Hai (${i + 1})`
+  }))
+];
 
 export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
   onGoHome,
@@ -389,30 +408,166 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
         {/* Section 1: Hero Image */}
         <section className="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0a0c16]">
           <img
-            src="/images/ladyland/ladyland-preview.jpg"
+            src={
+              LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES
+                ? '/images/ladyland/ladyland-preview.jpg'
+                : '/images/ladyland/ladyland-hero-postshow.jpg'
+            }
             alt="Project Ladyland 2026 - HerStory Foundation"
             className="w-full h-auto object-contain mx-auto block"
           />
         </section>
 
-        {/* Section 2: Narrative & Performance Details (matching home page design language) */}
+        {/* Section 2: Post-Show Overview & 5-Column Impact Figures (or Standby Ticket Card) */}
         <section id="section-story" className="relative rounded-3xl overflow-hidden glass-panel border border-white/10 p-6 sm:p-10 md:p-12 bg-[#0a0c16]/90 shadow-2xl">
           <div className="relative z-20 max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Column: Badge, Title & Body Text */}
-              <div className="lg:col-span-7 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="px-4 py-1 rounded-full bg-[#ff45a2]/20 border border-[#ff45a2]/40 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs sm:text-sm font-bold uppercase tracking-widest">
-                    {TRANSLATIONS.hero_immersive[lang]}
-                  </span>
+            {LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left Column: Badge, Title & Body Text */}
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="px-4 py-1 rounded-full bg-[#ff45a2]/20 border border-[#ff45a2]/40 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs sm:text-sm font-bold uppercase tracking-widest">
+                      {TRANSLATIONS.hero_immersive[lang]}
+                    </span>
 
-                  {/* Language Toggle */}
-                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 font-space text-xs sm:text-sm shadow-inner">
+                    {/* Language Toggle */}
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 font-space text-xs sm:text-sm shadow-inner">
+                      <button
+                        onClick={() => handleSetLang('EN')}
+                        className={`min-h-[36px] px-2.5 flex items-center justify-center font-bold transition-colors cursor-pointer rounded-full ${
+                          lang === 'EN'
+                            ? 'text-[#b9c3ff] bg-white/10 drop-shadow-[0_0_8px_rgba(185,195,255,0.8)]'
+                            : 'text-white/60 hover:text-white'
+                        }`}
+                        aria-label="Switch to English"
+                      >
+                        EN
+                      </button>
+                      <span className="opacity-30">/</span>
+                      <button
+                        onClick={() => handleSetLang('BN')}
+                        className={`min-h-[36px] px-2.5 flex items-center justify-center font-bold transition-colors cursor-pointer rounded-full ${
+                          lang === 'BN'
+                            ? 'text-white bg-white/10 drop-shadow-[0_0_8px_rgba(255,255,255,0.9)]'
+                            : 'text-white/60 hover:text-white'
+                        }`}
+                        aria-label="Switch to Bangla"
+                      >
+                        বাংলা
+                      </button>
+                    </div>
+                  </div>
+
+                  <h1 className="font-space text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.25)] leading-tight">
+                    {TRANSLATIONS.hero_title[lang]}
+                  </h1>
+
+                  <p className="text-base sm:text-lg md:text-xl text-white/95 font-inter leading-relaxed font-light drop-shadow-md">
+                    {TRANSLATIONS.hero_description[lang]}
+                  </p>
+                </div>
+
+                {/* Right Column: Upcoming Performances Ticket Card (Standby) */}
+                <div className="lg:col-span-5 w-full">
+                  <div className="p-6 sm:p-7 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl space-y-5">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <span className="text-[#00dbe9] font-space text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center gap-2">
+                        <Ticket className="w-4 h-4" />
+                        {lang === 'EN' ? 'Upcoming Performances' : 'আসন্ন প্রদর্শনীসমূহ'}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#ff45a2]/20 border border-[#ff45a2]/30 text-white text-[10px] font-space font-bold uppercase tracking-wider">
+                        Live Shows
+                      </span>
+                    </div>
+
+                    {/* Dec 10 Free Show */}
+                    <div className="space-y-3.5 pb-4 border-b border-white/10">
+                      <div className="flex items-start gap-3">
+                        <Calendar className="w-5 h-5 text-[#b9c3ff] shrink-0 mt-0.5" />
+                        <div>
+                          <span className="text-white/70 text-[11px] uppercase font-space block tracking-wider">
+                            {lang === 'EN' ? 'Date' : 'তারিখ'}
+                          </span>
+                          <span className="text-white font-bold text-sm sm:text-base">
+                            {lang === 'EN' ? 'December 10, 2026' : '১০ ডিসেম্বর, ২০২৬'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <p className="text-center text-xs text-white/80 font-inter">
+                          {lang === 'EN'
+                            ? 'Free show with English translation provided'
+                            : 'ফ্রি প্রদর্শনী • ইংরেজি অনুবাদসহ'}
+                        </p>
+                        <a
+                          href="https://ladyland.tickify.live/register"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
+                        >
+                          <span>{lang === 'EN' ? 'REGISTER (DEC 10)' : 'নিবন্ধন (১০ ডিসেম্বর)'}</span>
+                          <ExternalLink className="w-4 h-4 shrink-0" />
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Dec 11 Paid Show */}
+                    <div className="space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                        <div className="flex items-start gap-3">
+                          <Calendar className="w-5 h-5 text-[#b9c3ff] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="text-white/70 text-[11px] uppercase font-space block tracking-wider">
+                              {lang === 'EN' ? 'Date & Time' : 'তারিখ ও সময়'}
+                            </span>
+                            <span className="text-white font-bold text-sm sm:text-base">
+                              {TRANSLATIONS.next_perf_datetime[lang]}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-3">
+                          <MapPin className="w-5 h-5 text-[#ffb0cd] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="text-white/70 text-[11px] uppercase font-space block tracking-wider">
+                              {lang === 'EN' ? 'Venue' : 'ভেন্যু'}
+                            </span>
+                            <span className="text-white font-bold text-sm sm:text-base">
+                              {TRANSLATIONS.next_perf_venue[lang]}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <a
+                        href="https://tickify.live/o/tickify/project-ladyland"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
+                      >
+                        <span>{lang === 'EN' ? 'BUY TICKET (DEC 11)' : 'টিকিট কাটুন (১১ ডিসেম্বর)'}</span>
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-10">
+                {/* Header & Language Switcher */}
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <h1 className="font-space text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+                    {TRANSLATIONS.hero_title[lang]}
+                  </h1>
+
+                  {/* Synced EN / বাংলা Toggle */}
+                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 font-space text-xs sm:text-sm shadow-inner shrink-0">
                     <button
                       onClick={() => handleSetLang('EN')}
                       className={`min-h-[36px] px-2.5 flex items-center justify-center font-bold transition-colors cursor-pointer rounded-full ${
                         lang === 'EN'
-                          ? 'text-[#b9c3ff] bg-white/10 drop-shadow-[0_0_8px_rgba(185,195,255,0.8)]'
+                          ? 'text-[#b9c3ff] bg-white/10'
                           : 'text-white/60 hover:text-white'
                       }`}
                       aria-label="Switch to English"
@@ -424,7 +579,7 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
                       onClick={() => handleSetLang('BN')}
                       className={`min-h-[36px] px-2.5 flex items-center justify-center font-bold transition-colors cursor-pointer rounded-full ${
                         lang === 'BN'
-                          ? 'text-white bg-white/10 drop-shadow-[0_0_8px_rgba(255,255,255,0.9)]'
+                          ? 'text-white bg-white/10'
                           : 'text-white/60 hover:text-white'
                       }`}
                       aria-label="Switch to Bangla"
@@ -434,101 +589,61 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
                   </div>
                 </div>
 
-                <h1 className="font-space text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.25)] leading-tight">
-                  {TRANSLATIONS.hero_title[lang]}
-                </h1>
-
-                <p className="text-base sm:text-lg md:text-xl text-white/95 font-inter leading-relaxed font-light drop-shadow-md">
-                  {TRANSLATIONS.hero_description[lang]}
-                </p>
-              </div>
-
-              {/* Right Column: Upcoming Performances Ticket Card */}
-              <div className="lg:col-span-5 w-full">
-                <div className="p-6 sm:p-7 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl space-y-5">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <span className="text-[#00dbe9] font-space text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center gap-2">
-                      <Ticket className="w-4 h-4" />
-                      {lang === 'EN' ? 'Upcoming Performances' : 'আসন্ন প্রদর্শনীসমূহ'}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#ff45a2]/20 border border-[#ff45a2]/30 text-white text-[10px] font-space font-bold uppercase tracking-wider">
-                      Live Shows
-                    </span>
+                {/* 5-Column Impact Figures Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10 rounded-2xl bg-white/[0.04] border border-white/10 overflow-hidden">
+                  <div className="p-5 sm:p-6 space-y-1.5 sm:col-span-2 lg:col-span-1 border-b sm:border-b lg:border-b-0 border-white/10">
+                    <div className="font-space text-2xl sm:text-3xl font-bold text-white tabular-nums leading-tight">
+                      {TRANSLATIONS.stat_shows_value[lang]}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#c4c5da] leading-snug font-inter">
+                      {TRANSLATIONS.stat_shows_label[lang]}
+                    </p>
                   </div>
 
-                  {/* Dec 10 Free Show */}
-                  <div className="space-y-3.5 pb-4 border-b border-white/10">
-                    <div className="flex items-start gap-3">
-                      <Calendar className="w-5 h-5 text-[#b9c3ff] shrink-0 mt-0.5" />
-                      <div>
-                        <span className="text-white/70 text-[11px] uppercase font-space block tracking-wider">
-                          {lang === 'EN' ? 'Date' : 'তারিখ'}
-                        </span>
-                        <span className="text-white font-bold text-sm sm:text-base">
-                          {lang === 'EN' ? 'December 10, 2026' : '১০ ডিসেম্বর, ২০২৬'}
-                        </span>
-                      </div>
+                  <div className="p-5 sm:p-6 space-y-1.5 sm:border-r lg:border-r-0 sm:border-b lg:border-b-0 border-white/10">
+                    <div className="font-space text-2xl sm:text-3xl font-bold text-[#ffb0cd] tabular-nums leading-tight">
+                      {TRANSLATIONS.stat_viewers_value[lang]}
                     </div>
-
-                    <div className="space-y-1.5">
-                      <p className="text-center text-xs text-white/80 font-inter">
-                        {lang === 'EN'
-                          ? 'Free show with English translation provided'
-                          : 'ফ্রি প্রদর্শনী • ইংরেজি অনুবাদসহ'}
-                      </p>
-                      <a
-                        href="https://ladyland.tickify.live/register"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
-                      >
-                        <span>{lang === 'EN' ? 'REGISTER (DEC 10)' : 'নিবন্ধন (১০ ডিসেম্বর)'}</span>
-                        <ExternalLink className="w-4 h-4 shrink-0" />
-                      </a>
-                    </div>
+                    <p className="text-xs sm:text-sm text-[#c4c5da] leading-snug font-inter">
+                      {TRANSLATIONS.stat_viewers_label[lang]}
+                    </p>
                   </div>
 
-                  {/* Dec 11 Paid Show */}
-                  <div className="space-y-3.5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                      <div className="flex items-start gap-3">
-                        <Calendar className="w-5 h-5 text-[#b9c3ff] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="text-white/70 text-[11px] uppercase font-space block tracking-wider">
-                            {lang === 'EN' ? 'Date & Time' : 'তারিখ ও সময়'}
-                          </span>
-                          <span className="text-white font-bold text-sm sm:text-base">
-                            {TRANSLATIONS.next_perf_datetime[lang]}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <MapPin className="w-5 h-5 text-[#ffb0cd] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="text-white/70 text-[11px] uppercase font-space block tracking-wider">
-                            {lang === 'EN' ? 'Venue' : 'ভেন্যু'}
-                          </span>
-                          <span className="text-white font-bold text-sm sm:text-base">
-                            {TRANSLATIONS.next_perf_venue[lang]}
-                          </span>
-                        </div>
-                      </div>
+                  <div className="p-5 sm:p-6 space-y-1.5 sm:border-b lg:border-b-0 border-white/10">
+                    <div className="font-space text-2xl sm:text-3xl font-bold text-[#00dbe9] tabular-nums leading-tight">
+                      {TRANSLATIONS.stat_vote_value[lang]}
                     </div>
+                    <p className="text-xs sm:text-sm text-[#c4c5da] leading-snug font-inter">
+                      {TRANSLATIONS.stat_vote_label[lang]}
+                    </p>
+                  </div>
 
-                    <a
-                      href="https://tickify.live/o/tickify/project-ladyland"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
-                    >
-                      <span>{lang === 'EN' ? 'BUY TICKET (DEC 11)' : 'টিকিট কাটুন (১১ ডিসেম্বর)'}</span>
-                      <ExternalLink className="w-4 h-4 shrink-0" />
-                    </a>
+                  <div className="p-5 sm:p-6 space-y-1.5 sm:border-r lg:border-r-0 border-white/10">
+                    <div className="font-space text-2xl sm:text-3xl font-bold text-[#b9c3ff] tabular-nums leading-tight">
+                      {TRANSLATIONS.stat_years_value[lang]}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#c4c5da] leading-snug font-inter">
+                      {TRANSLATIONS.stat_years_label[lang]}
+                    </p>
+                  </div>
+
+                  <div className="p-5 sm:p-6 space-y-1.5">
+                    <div className="font-space text-2xl sm:text-3xl font-bold text-white tabular-nums leading-tight">
+                      {TRANSLATIONS.stat_runtime_value[lang]}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#c4c5da] leading-snug font-inter">
+                      {TRANSLATIONS.stat_runtime_label[lang]}
+                    </p>
                   </div>
                 </div>
+
+                {/* Post-Show Narrative Paragraphs */}
+                <div className="max-w-4xl space-y-5 text-base sm:text-lg text-white/95 font-inter leading-relaxed font-light">
+                  <p>{TRANSLATIONS.postshow_intro_p1[lang]}</p>
+                  <p className="text-[#d6d7e8]">{TRANSLATIONS.postshow_intro_p2[lang]}</p>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Background Ambient design layers */}
@@ -541,9 +656,6 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
         {/* Section 3: Performance Video Trailer */}
         <section id="section-video" className="scroll-mt-24 space-y-6 max-w-5xl mx-auto w-full">
           <div className="space-y-2">
-            <span className="text-[#ffb0cd] font-space text-xs font-bold uppercase tracking-widest block">
-              {lang === 'EN' ? 'OFFICIAL PREVIEW' : 'অফিসিয়াল প্রিভিউ'}
-            </span>
             <h2 className="font-space text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
               {lang === 'EN' ? 'Project Ladyland 1905 Preview' : 'প্রজেক্ট লেডিল্যান্ড ১৯০৫ প্রিভিউ'}
             </h2>
@@ -558,114 +670,50 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
             />
           </div>
 
-          {/* Repeated Ticket CTAs after Video */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            <div className="space-y-2">
-              <p className="text-center md:text-left text-xs text-white/85 font-inter">
-                {lang === 'EN'
-                  ? 'Dec 10 • Free show with English translation provided'
-                  : '১০ ডিসেম্বর • ফ্রি প্রদর্শনী (ইংরেজি অনুবাদসহ)'}
-              </p>
-              <a
-                href="https://ladyland.tickify.live/register"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
-              >
-                <span>{lang === 'EN' ? 'REGISTER (DEC 10)' : 'নিবন্ধন (১০ ডিসেম্বর)'}</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-center md:text-left text-xs text-white/85 font-inter">
-                {lang === 'EN'
-                  ? 'Dec 11, 7:00 PM • Bangladesh Shilpakala Academy'
-                  : '১১ ডিসেম্বর, সন্ধ্যা ৭টা • বাংলাদেশ শিল্পকলা একাডেমি'}
-              </p>
-              <a
-                href="https://tickify.live/o/tickify/project-ladyland"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
-              >
-                <span>{lang === 'EN' ? 'BUY TICKET (DEC 11)' : 'টিকিট কাটুন (১১ ডিসেম্বর)'}</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 4: Archival Photo Gallery */}
-        <section id="section-gallery" className="scroll-mt-24 mb-16 space-y-6 relative">
-          <div className="max-w-7xl mx-auto space-y-2">
-            <span className="text-[#00dbe9] font-space text-xs font-bold uppercase tracking-widest block">
-              {lang === 'EN' ? 'PRODUCTION STILLS' : 'প্রযোজনা স্থিরচিত্র'}
-            </span>
-            <h2 className="font-space text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
-              {lang === 'EN' ? 'Image Gallery' : 'ছবি গ্যালারি'}
-            </h2>
-          </div>
-          <PhotoCarousel images={Array.from({length: 25}, (_, i) => `/images/carousel/Project Ladyland 2026_PC Shadab Shahrokh Hai for HerStory Foundation_${i+1}.jpg`)} />
-        </section>
-
-
-        {/* 3. "WHAT FUTURE DO WE WANT?" Banner & Reimagining */}
-        <section id="section-synopsis" className="scroll-mt-24 space-y-16">
-          <div className="py-12 px-6 rounded-3xl bg-gradient-to-r from-[#ff45a2]/20 via-[#00dbe9]/20 to-[#b9c3ff]/20 border border-white/15 text-center relative overflow-hidden backdrop-blur-xl">
-            <h2 className="text-3xl md:text-5xl font-space font-bold text-white tracking-widest uppercase glow-text">
-              {TRANSLATIONS.future_question[lang]}
-            </h2>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <span className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs font-bold uppercase tracking-widest block">
-                {TRANSLATIONS.dream_reimagining[lang]}
-              </span>
-              <h3 className="text-3xl md:text-4xl font-space font-bold text-white">
-                {TRANSLATIONS.reimagining_title[lang]}
-              </h3>
-              <p className="text-base md:text-lg text-[#c4c5da] leading-relaxed">
-                {TRANSLATIONS.reimagining_desc[lang]}
-              </p>
-              {/* Bengali Poem Card */}
-              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 font-serif-editorial text-center shadow-lg">
-                <p className="text-xl md:text-2xl italic leading-relaxed text-white/95">
-                  সুলতানা দেখেন স্বপ্নে নারীর-ও ক্ষমতা,<br />
-                  পুরুষ থাকে ঘরে বন্দী, মনে বড় ব্যথা।<br />
-                  শতবছর পরে চলেন নতুন করে দেখি<br />
-                  ভেদাভেদ ঘুঁচল, নাকি রয়ে গেল এক-ই।<br />
-                  চলেন তবে পালা শুরু করি এইক্ষণে<br />
-                  অনুমতি দেন যদি এই অভাজনে।
+          {/* Repeated Ticket CTAs after Video (Standby) */}
+          {LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES && (
+            <div className="p-6 sm:p-8 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div className="space-y-2">
+                <p className="text-center md:text-left text-xs text-white/85 font-inter">
+                  {lang === 'EN'
+                    ? 'Dec 10 • Free show with English translation provided'
+                    : '১০ ডিসেম্বর • ফ্রি প্রদর্শনী (ইংরেজি অনুবাদসহ)'}
                 </p>
-                <span className="text-xs font-space text-[#c4c5da] uppercase tracking-widest block pt-2">
-                  — Prologue Verse, Project Ladyland
-                </span>
+                <a
+                  href="https://ladyland.tickify.live/register"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
+                >
+                  <span>{lang === 'EN' ? 'REGISTER (DEC 10)' : 'নিবন্ধন (১০ ডিসেম্বর)'}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-center md:text-left text-xs text-white/85 font-inter">
+                  {lang === 'EN'
+                    ? 'Dec 11, 7:00 PM • Bangladesh Shilpakala Academy'
+                    : '১১ ডিসেম্বর, সন্ধ্যা ৭টা • বাংলাদেশ শিল্পকলা একাডেমি'}
+                </p>
+                <a
+                  href="https://tickify.live/o/tickify/project-ladyland"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
+                >
+                  <span>{lang === 'EN' ? 'BUY TICKET (DEC 11)' : 'টিকিট কাটুন (১১ ডিসেম্বর)'}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
               </div>
             </div>
+          )}
+        </section>
 
-            <div className="relative">
-              <div className="absolute -inset-4 bg-[#ffb0cd]/10 blur-2xl rounded-full" />
-              <div className="glass-panel p-3 rounded-2xl relative aspect-square rotate-2 overflow-hidden border border-white/20 shadow-2xl">
-                <img
-                  alt="Ladyland Atmosphere Performance"
-                  className="w-full h-full object-cover rounded-xl opacity-90 hover:scale-105 transition-transform duration-700"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0m01sAk1Wk-6KJ-TsiNecbn0fMlLe5s5pxaZ7OHB9Vzg_Zwk_WdQ4f19jBCCl3X_S0d1Hxw9CYNklm9_BOtUyxqaIwAzaM_TxYNThDRPd94bUg9twvzPQEV-GxSE27Isy1tat0c3zRp7uptwTstnHyktTkMZ4uuRN4JORlIsT4XMghR11hHExFgSieG22EvL0vjNPqlJCFqKvVcnj5eUceEydNnLmVgfdMhd8W9tDSyJZXVyu2La1nWttuvn_XHWITZVkGd-bwCHB"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* {TRANSLATIONS.where_title[lang]} */}
-          </section>
-        
+        {/* Section 4: The Vote (Moved directly after the trailer) */}
         <section id="section-vote" className="scroll-mt-24">
           <div className="glass-panel p-5 sm:p-10 md:p-16 rounded-3xl text-center space-y-8 relative overflow-hidden border border-white/10 shadow-2xl">
             <div className="space-y-3">
-              <span className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs font-bold uppercase tracking-widest block">
-                {TRANSLATIONS.participatory_decision[lang]}
-              </span>
               <h3 className="text-3xl sm:text-5xl font-space font-bold text-white">
                 {TRANSLATIONS.final_choice[lang]}
               </h3>
@@ -727,13 +775,126 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
                     </div>
                   </div>
                 </div>
-
-
               </div>
             )}
           </div>
         </section>
-        
+
+        {/* Section 5: IMAGINING LADYLAND (Two-column with DU students video on the right) */}
+        <section id="section-imagining" className="scroll-mt-24">
+          <div className="glass-panel rounded-3xl border border-white/10 p-6 sm:p-10 md:p-12 bg-[#0a0c16]/90 shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-6">
+                <h2 className="font-space text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
+                  {TRANSLATIONS.imagining_title[lang]}
+                </h2>
+
+                <div className="space-y-4 text-base sm:text-lg text-[#d6d7e8] font-inter leading-relaxed max-w-2xl">
+                  <p>{TRANSLATIONS.imagining_p1[lang]}</p>
+                  <p className="text-white/95 font-medium">{TRANSLATIONS.imagining_p2[lang]}</p>
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href="https://www.instagram.com/imaginingladyland/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[48px] px-7 py-3.5 rounded-full bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white font-space font-bold text-xs sm:text-sm uppercase tracking-wider border border-white/25 shadow-[0_8px_24px_rgba(255,69,162,0.35)] hover:shadow-[0_12px_30px_rgba(255,69,162,0.5)] inline-flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] cursor-pointer"
+                  >
+                    <Instagram className="w-4 h-4 shrink-0" />
+                    <span>{TRANSLATIONS.imagining_cta[lang]}</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="w-full max-w-[320px] sm:max-w-[340px] aspect-[9/16] rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl">
+                  {LADYLAND_CONFIG.IMAGINING_LADYLAND_YOUTUBE_EMBED_URL ? (
+                    <iframe
+                      className="w-full h-full border-0"
+                      src={LADYLAND_CONFIG.IMAGINING_LADYLAND_YOUTUBE_EMBED_URL}
+                      title="Imagining Ladyland — University of Dhaka Students"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video
+                      src={LADYLAND_CONFIG.IMAGINING_LADYLAND_VIDEO_SRC}
+                      poster={LADYLAND_CONFIG.IMAGINING_LADYLAND_POSTER_SRC}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-cover"
+                    >
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 6: Archival & Post-Show Photo Gallery */}
+        <section id="section-gallery" className="scroll-mt-24 mb-16 space-y-6 relative">
+          <div className="max-w-7xl mx-auto space-y-2">
+            <h2 className="font-space text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+              {lang === 'EN' ? 'Image Gallery' : 'ছবি গ্যালারি'}
+            </h2>
+          </div>
+          <PhotoCarousel images={GALLERY_IMAGES} />
+        </section>
+
+
+        {/* Section 7: "WHAT FUTURE DO WE WANT?" Banner & Reimagining */}
+        <section id="section-synopsis" className="scroll-mt-24 space-y-16">
+          <div className="py-12 px-6 rounded-3xl bg-gradient-to-r from-[#ff45a2]/20 via-[#00dbe9]/20 to-[#b9c3ff]/20 border border-white/15 text-center relative overflow-hidden backdrop-blur-xl">
+            <h2 className="text-3xl md:text-5xl font-space font-bold text-white tracking-widest uppercase glow-text">
+              {TRANSLATIONS.future_question[lang]}
+            </h2>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <span className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs font-bold uppercase tracking-widest block">
+                {TRANSLATIONS.dream_reimagining[lang]}
+              </span>
+              <h3 className="text-3xl md:text-4xl font-space font-bold text-white">
+                {TRANSLATIONS.reimagining_title[lang]}
+              </h3>
+              <p className="text-base md:text-lg text-[#c4c5da] leading-relaxed">
+                {TRANSLATIONS.reimagining_desc[lang]}
+              </p>
+              {/* Bengali Poem Card */}
+              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 font-serif-editorial text-center shadow-lg">
+                <p className="text-xl md:text-2xl italic leading-relaxed text-white/95">
+                  সুলতানা দেখেন স্বপ্নে নারীর-ও ক্ষমতা,<br />
+                  পুরুষ থাকে ঘরে বন্দী, মনে বড় ব্যথা।<br />
+                  শতবছর পরে চলেন নতুন করে দেখি<br />
+                  ভেদাভেদ ঘুঁচল, নাকি রয়ে গেল এক-ই।<br />
+                  চলেন তবে পালা শুরু করি এইক্ষণে<br />
+                  অনুমতি দেন যদি এই অভাজনে।
+                </p>
+                <span className="text-xs font-space text-[#c4c5da] uppercase tracking-widest block pt-2">
+                  — Prologue Verse, Project Ladyland
+                </span>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="absolute -inset-4 bg-[#ffb0cd]/10 blur-2xl rounded-full" />
+              <div className="glass-panel p-3 rounded-2xl relative aspect-square rotate-2 overflow-hidden border border-white/20 shadow-2xl">
+                <img
+                  alt="Ladyland Atmosphere Performance"
+                  className="w-full h-full object-cover rounded-xl opacity-90 hover:scale-105 transition-transform duration-700"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0m01sAk1Wk-6KJ-TsiNecbn0fMlLe5s5pxaZ7OHB9Vzg_Zwk_WdQ4f19jBCCl3X_S0d1Hxw9CYNklm9_BOtUyxqaIwAzaM_TxYNThDRPd94bUg9twvzPQEV-GxSE27Isy1tat0c3zRp7uptwTstnHyktTkMZ4uuRN4JORlIsT4XMghR11hHExFgSieG22EvL0vjNPqlJCFqKvVcnj5eUceEydNnLmVgfdMhd8W9tDSyJZXVyu2La1nWttuvn_XHWITZVkGd-bwCHB"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="scroll-mt-24 space-y-16">
           <div className="glass-panel p-8 md:p-12 rounded-3xl space-y-8 border border-white/10">
             <div className="space-y-4">
@@ -755,13 +916,31 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
             </div>
           </div>
         </section>
-        
-        
+
+
         {/* PRESS SECTION */}
         <section className="scroll-mt-24 mb-16">
           <div className="glass-panel p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl">
-            <h3 className="text-3xl font-space font-bold text-white mb-8 neon-text-glow">Press & Reviews</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <h3 className="text-3xl font-space font-bold text-white mb-8 neon-text-glow">Press &amp; Reviews</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <a href="https://www.thedailystar.net/news/bangladesh/news/project-ladyland-revisits-begum-rokeyas-vision-4358041" target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-transform hover:-translate-y-2 block overflow-hidden group">
+                <div className="aspect-video w-full overflow-hidden bg-black/40">
+                  <img src="https://www.thedailystar.net/sites/default/files/styles/social_share/public/2026-12/project-lady-land.jpg" alt="'Project Ladyland' revisits Begum Rokeya's vision" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 hover:opacity-100" />
+                </div>
+                <div className="p-6">
+                  <h4 className="text-[#ffb0cd] font-space font-bold text-lg mb-2 leading-tight">&lsquo;Project Ladyland&rsquo; revisits Begum Rokeya&rsquo;s vision</h4>
+                  <p className="text-xs text-[#c4c5da] uppercase font-space">The Daily Star • English</p>
+                </div>
+              </a>
+              <a href="https://www.prothomalo.com/entertainment/zymwg5rjiw" target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-transform hover:-translate-y-2 block overflow-hidden group">
+                <div className="aspect-video w-full overflow-hidden bg-black/40">
+                  <img src="https://media.prothomalo.com/prothomalo-bangla%2F2026-12-10%2F41hye3oa%2F37e20322-04f3-49d9-b71d-d525b9646007.jpg?rect=0%2C0%2C1047%2C550&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop" alt="What to see in the capital this weekend (Project Ladyland as a lead item)" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 hover:opacity-100" />
+                </div>
+                <div className="p-6">
+                  <h4 className="text-[#00dbe9] font-space font-bold text-lg mb-2 leading-tight">What to see in the capital this weekend (Project Ladyland as a lead item)</h4>
+                  <p className="text-xs text-[#c4c5da] uppercase font-space">Prothom Alo • Bangla</p>
+                </div>
+              </a>
               <a href="https://www.nutshelltoday.com/article/project-ladyland-sultana-reboot" target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-transform hover:-translate-y-2 block overflow-hidden group">
                 <div className="aspect-video w-full overflow-hidden">
                   <img src="https://www.nutshelltoday.com/article/project-ladyland-sultana-reboot/opengraph-image?v=2026-08-17T06%3A54%3A51.334Z" alt="Lucid Dreaming" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 hover:opacity-100" />
@@ -1074,43 +1253,51 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
 
 
 
-        {/* 8. Performance Information & Contact / Newsletter */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-3xl font-space font-bold text-white mb-2">{TRANSLATIONS.perf_info_title[lang]}</h2>
-              <p className="text-[#c4c5da] text-sm">{TRANSLATIONS.perf_info_desc[lang]}</p>
+        {/* 8. Performance Information (Standby) & Contact / Newsletter */}
+        <section
+          className={
+            LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES
+              ? 'grid grid-cols-1 lg:grid-cols-2 gap-12'
+              : 'max-w-2xl mx-auto w-full'
+          }
+        >
+          {LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES && (
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-3xl font-space font-bold text-white mb-2">{TRANSLATIONS.perf_info_title[lang]}</h2>
+                <p className="text-[#c4c5da] text-sm">{TRANSLATIONS.perf_info_desc[lang]}</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                  <div className="flex items-center gap-2 text-[#b9c3ff] font-space text-xs font-bold uppercase tracking-wider">
+                    <Calendar className="w-4 h-4" />
+                    <span>{TRANSLATIONS.arrival_title[lang]}</span>
+                  </div>
+                  <p className="text-white text-base font-bold pt-1">{TRANSLATIONS.arrival_time[lang]}</p>
+                  <p className="text-[#c4c5da] text-xs">{TRANSLATIONS.arrival_desc[lang]}</p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                  <div className="flex items-center gap-2 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs font-bold uppercase tracking-wider">
+                    <Mail className="w-4 h-4" />
+                    <span>{TRANSLATIONS.refunds_title[lang]}</span>
+                  </div>
+                  <p className="text-white text-base font-bold pt-1">arefin@cholpori.com</p>
+                  <p className="text-[#c4c5da] text-xs">{TRANSLATIONS.refunds_desc[lang]}</p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1 md:col-span-2">
+                  <div className="flex items-center gap-2 text-[#00dbe9] font-space text-xs font-bold uppercase tracking-wider">
+                    <Phone className="w-4 h-4" />
+                    <span>{TRANSLATIONS.queries_title[lang]}</span>
+                  </div>
+                  <p className="text-white text-base font-bold pt-1">Bappy Ameen — 01911-495422</p>
+                  <p className="text-[#c4c5da] text-xs">{TRANSLATIONS.queries_desc[lang]}</p>
+                </div>
+              </div>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                <div className="flex items-center gap-2 text-[#b9c3ff] font-space text-xs font-bold uppercase tracking-wider">
-                  <Calendar className="w-4 h-4" />
-                  <span>{TRANSLATIONS.arrival_title[lang]}</span>
-                </div>
-                <p className="text-white text-base font-bold pt-1">{TRANSLATIONS.arrival_time[lang]}</p>
-                <p className="text-[#c4c5da] text-xs">{TRANSLATIONS.arrival_desc[lang]}</p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                <div className="flex items-center gap-2 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-space text-xs font-bold uppercase tracking-wider">
-                  <Mail className="w-4 h-4" />
-                  <span>{TRANSLATIONS.refunds_title[lang]}</span>
-                </div>
-                <p className="text-white text-base font-bold pt-1">arefin@cholpori.com</p>
-                <p className="text-[#c4c5da] text-xs">{TRANSLATIONS.refunds_desc[lang]}</p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1 md:col-span-2">
-                <div className="flex items-center gap-2 text-[#00dbe9] font-space text-xs font-bold uppercase tracking-wider">
-                  <Phone className="w-4 h-4" />
-                  <span>{TRANSLATIONS.queries_title[lang]}</span>
-                </div>
-                <p className="text-white text-base font-bold pt-1">Bappy Ameen — 01911-495422</p>
-                <p className="text-[#c4c5da] text-xs">{TRANSLATIONS.queries_desc[lang]}</p>
-              </div>
-            </div>
-          </div>
+          )}
 
           {/* Newsletter Box */}
           <div className="glass-panel p-8 rounded-3xl space-y-6 border border-white/10">
@@ -1157,57 +1344,57 @@ export const ProjectLadylandView: React.FC<ProjectLadylandViewProps> = ({
           </div>
         </section>
 
-        {/* 9. DREAMER KIT: "The Case of the Dreamer" */}
-
-        {/* Final Repeated Ticket CTAs at End of Page */}
-        <section className="scroll-mt-24">
-          <div className="p-6 sm:p-10 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl space-y-6">
-            <div className="text-center space-y-2 max-w-2xl mx-auto">
-              <span className="text-[#00dbe9] font-space text-xs font-bold uppercase tracking-widest block">
-                {lang === 'EN' ? 'LIVE SHOWS • DECEMBER 10 & 11' : 'সরাসরি প্রদর্শনী • ১০ ও ১১ ডিসেম্বর'}
-              </span>
-              <h2 className="font-space text-2xl sm:text-3xl font-bold text-white">
-                {lang === 'EN' ? 'Reserve Your Seat in Ladyland' : 'লেডিল্যান্ডে আপনার আসন নিশ্চিত করুন'}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end max-w-4xl mx-auto">
-              <div className="space-y-2">
-                <p className="text-center text-xs text-white/85 font-inter">
-                  {lang === 'EN'
-                    ? 'Dec 10 • Free show with English translation provided'
-                    : '১০ ডিসেম্বর • ফ্রি প্রদর্শনী (ইংরেজি অনুবাদসহ)'}
-                </p>
-                <a
-                  href="https://ladyland.tickify.live/register"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
-                >
-                  <span>{lang === 'EN' ? 'REGISTER (DEC 10)' : 'নিবন্ধন (১০ ডিসেম্বর)'}</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
+        {/* Final Repeated Ticket CTAs at End of Page (Standby) */}
+        {LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES && (
+          <section className="scroll-mt-24">
+            <div className="p-6 sm:p-10 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl space-y-6">
+              <div className="text-center space-y-2 max-w-2xl mx-auto">
+                <span className="text-[#00dbe9] font-space text-xs font-bold uppercase tracking-widest block">
+                  {lang === 'EN' ? 'LIVE SHOWS • DECEMBER 10 & 11' : 'সরাসরি প্রদর্শনী • ১০ ও ১১ ডিসেম্বর'}
+                </span>
+                <h2 className="font-space text-2xl sm:text-3xl font-bold text-white">
+                  {lang === 'EN' ? 'Reserve Your Seat in Ladyland' : 'লেডিল্যান্ডে আপনার আসন নিশ্চিত করুন'}
+                </h2>
               </div>
 
-              <div className="space-y-2">
-                <p className="text-center text-xs text-white/85 font-inter">
-                  {lang === 'EN'
-                    ? 'Dec 11, 7:00 PM • Bangladesh Shilpakala Academy'
-                    : '১১ ডিসেম্বর, সন্ধ্যা ৭টা • বাংলাদেশ শিল্পকলা একাডেমি'}
-                </p>
-                <a
-                  href="https://tickify.live/o/tickify/project-ladyland"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
-                >
-                  <span>{lang === 'EN' ? 'BUY TICKET (DEC 11)' : 'টিকিট কাটুন (১১ ডিসেম্বর)'}</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end max-w-4xl mx-auto">
+                <div className="space-y-2">
+                  <p className="text-center text-xs text-white/85 font-inter">
+                    {lang === 'EN'
+                      ? 'Dec 10 • Free show with English translation provided'
+                      : '১০ ডিসেম্বর • ফ্রি প্রদর্শনী (ইংরেজি অনুবাদসহ)'}
+                  </p>
+                  <a
+                    href="https://ladyland.tickify.live/register"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
+                  >
+                    <span>{lang === 'EN' ? 'REGISTER (DEC 10)' : 'নিবন্ধন (১০ ডিসেম্বর)'}</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-center text-xs text-white/85 font-inter">
+                    {lang === 'EN'
+                      ? 'Dec 11, 7:00 PM • Bangladesh Shilpakala Academy'
+                      : '১১ ডিসেম্বর, সন্ধ্যা ৭টা • বাংলাদেশ শিল্পকলা একাডেমি'}
+                  </p>
+                  <a
+                    href="https://tickify.live/o/tickify/project-ladyland"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[48px] text-center justify-center bg-gradient-to-r from-[#ff45a2] to-[#D64E0E] hover:from-[#ff5eb0] hover:to-[#e55a17] text-white px-6 py-3.5 rounded-full font-space font-bold text-sm uppercase tracking-widest border border-white/30 shadow-[0_0_24px_rgba(255,69,162,0.45)] hover:shadow-[0_0_32px_rgba(255,69,162,0.65)] cursor-pointer inline-flex items-center gap-2 transition-all hover:scale-[1.02]"
+                  >
+                    <span>{lang === 'EN' ? 'BUY TICKET (DEC 11)' : 'টিকিট কাটুন (১১ ডিসেম্বর)'}</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
       </main>
 
       {/* Dreamer Kit Order Modal */}

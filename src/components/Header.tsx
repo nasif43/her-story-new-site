@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Menu, X, Sparkles, Ticket } from 'lucide-react';
 import { NavTab } from '../types';
+import { LADYLAND_CONFIG } from '../config/ladylandConfig';
 
 interface HeaderProps {
   activeTab: NavTab;
@@ -40,9 +41,10 @@ export const Header: React.FC<HeaderProps> = ({
 
   const ladylandSectionLinks: { href: string; labelEn: string; labelBn: string }[] = [
     { href: '#section-video', labelEn: 'Preview', labelBn: 'প্রিভিউ' },
+    { href: '#section-vote', labelEn: 'The Vote', labelBn: 'ভোট' },
+    { href: '#section-imagining', labelEn: 'Imagining', labelBn: 'স্বপ্নের লেডিল্যান্ড' },
     { href: '#section-gallery', labelEn: 'Gallery', labelBn: 'গ্যালারি' },
     { href: '#section-synopsis', labelEn: 'Reimagining', labelBn: 'নতুন ভাবনা' },
-    { href: '#section-vote', labelEn: 'The Vote', labelBn: 'ভোট' },
     { href: '#section-cast', labelEn: 'Dreamers', labelBn: 'অভিনয়শিল্পী' },
     { href: '#section-dreamer-kit', labelEn: 'Dreamer Kit', labelBn: 'ড্রিমার কিট' }
   ];
@@ -152,15 +154,17 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         )}
 
-        {/* Action Controls: Tickets, Language, Search & Menu */}
+        {/* Action Controls: Tickets (when upcoming), Language, Search & Menu */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            onClick={handleTicketsClick}
-            className="hidden sm:inline-flex min-h-[40px] px-4 py-1.5 rounded-full bg-[#D64E0E] hover:bg-[#b53e08] text-white font-sans-ui text-xs sm:text-sm font-bold uppercase tracking-wider items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(214,78,14,0.35)] hover:shadow-[0_0_20px_rgba(214,78,14,0.55)] cursor-pointer shrink-0"
-          >
-            <Ticket className="w-4 h-4 shrink-0" />
-            <span>{activeTab === 'ladyland' && ladylandLang === 'BN' ? 'টিকিট' : 'Tickets'}</span>
-          </button>
+          {LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES && (
+            <button
+              onClick={handleTicketsClick}
+              className="hidden sm:inline-flex min-h-[40px] px-4 py-1.5 rounded-full bg-[#D64E0E] hover:bg-[#b53e08] text-white font-sans-ui text-xs sm:text-sm font-bold uppercase tracking-wider items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(214,78,14,0.35)] hover:shadow-[0_0_20px_rgba(214,78,14,0.55)] cursor-pointer shrink-0"
+            >
+              <Ticket className="w-4 h-4 shrink-0" />
+              <span>{activeTab === 'ladyland' && ladylandLang === 'BN' ? 'টিকিট' : 'Tickets'}</span>
+            </button>
+          )}
 
           {/* Language Switcher for Ladyland */}
           {activeTab === 'ladyland' && onToggleLadylandLang && ladylandLang && (
@@ -218,13 +222,15 @@ export const Header: React.FC<HeaderProps> = ({
           id="mobile-nav-drawer"
           className="lg:hidden absolute top-20 left-0 w-full bg-[#0c0d10]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl p-6 flex flex-col gap-3 font-sans-ui z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
         >
-          <button
-            onClick={handleTicketsClick}
-            className="w-full min-h-[44px] bg-[#D64E0E] hover:bg-[#b53e08] text-white py-2.5 px-4 rounded-full font-sans-ui text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(214,78,14,0.35)]"
-          >
-            <Ticket className="w-4 h-4 shrink-0" />
-            <span>{activeTab === 'ladyland' && ladylandLang === 'BN' ? 'টিকিট ও নিবন্ধন' : 'Get Tickets'}</span>
-          </button>
+          {LADYLAND_CONFIG.SHOW_UPCOMING_PERFORMANCES && (
+            <button
+              onClick={handleTicketsClick}
+              className="w-full min-h-[44px] bg-[#D64E0E] hover:bg-[#b53e08] text-white py-2.5 px-4 rounded-full font-sans-ui text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(214,78,14,0.35)]"
+            >
+              <Ticket className="w-4 h-4 shrink-0" />
+              <span>{activeTab === 'ladyland' && ladylandLang === 'BN' ? 'টিকিট ও নিবন্ধন' : 'Get Tickets'}</span>
+            </button>
+          )}
           {activeTab === 'ladyland' ? (
             <>
               <button

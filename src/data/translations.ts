@@ -636,5 +636,69 @@ export const TRANSLATIONS = {
   "person_hamid": {
     "EN": "Hamid Hossen",
     "BN": "হামিদ হোসেন"
+  },
+  "postshow_intro_p1": {
+    "EN": "Rokeya Sakhawat Hossain published the sci-fi short story Sultana's Dream in 1905, imagining a society in which women ruled, a place called Ladyland. More than a century later, her questions about education, power and equality remain unresolved in Bangladesh and beyond. The dreamer returns to Ladyland 121 years later to uncover what has become of Rokeya's utopia.",
+    "BN": "রোকেয়া সাখাওয়াত হোসেন ১৯০৫ সালে প্রকাশ করেন তাঁর সায়েন্স ফিকশন ‘সুলতানার স্বপ্ন’, তুলে ধরেন লেডিল্যান্ড নামে এমন এক কাল্পনিক রাজ্যের কথা, যেখানে নারীরাই সর্বেসর্বা। এরপর পেরিয়ে গেছে একশো বছর। কিন্তু শিক্ষা, ক্ষমতা ও সমতা নিয়ে তাঁর তোলা প্রশ্নগুলো বাংলাদেশসহ সারা বিশ্বে এখনো প্রাসঙ্গিক। প্রজেক্ট লেডিল্যান্ড ২০২৬ এর মাধ্যমে বর্তমানের ‍স্বপ্নদর্শীরা পৌঁছাতে চেয়েছে ১২১ বছর পরের লেডিল্যান্ডে, দেখতে চেয়েছে এখন কেমন আছে রোকেয়ার সেই কাল্পনিক দুনিয়া।"
+  },
+  "postshow_intro_p2": {
+    "EN": "The production was first developed in 2026 with the support of the British Council's Women of the World (WOW) Foundation Grant, premiering in Dhaka in August and travelling to the Theatre Institute Chattogram later that month. For Rokeya Day 2026, HerStory Foundation brought it to the country's principal public stage with support from UNDP and Australian Aid.",
+    "BN": "নাট্য প্রযোজনাটি প্রথম মঞ্চে আসে ২০২৬ সালে, ব্রিটিশ কাউন্সিলের উইমেন অব দ্য ওয়ার্ল্ড (WOW) ফাউন্ডেশন গ্র্যান্টের সহায়তায়। আগস্টে ঢাকায় মঞ্চায়নের পর নাটকটি প্রদর্শিত হয় থিয়েটার ইন্সটিটিউট চট্টগ্রামের মঞ্চেও। পরে রোকেয়া দিবস ২০২৬ উপলক্ষ্যে ইউএনডিপি ও অস্ট্রেলিয়ান এইড-এর সহযোগিতায় হারস্টোরি ফাউন্ডেশন নাটকটি নিয়ে আসে দেশের সবচেয়ে প্রসিদ্ধ মঞ্চে, বাংলাদেশ শিল্পকলা একাডেমির জাতীয় নাট্যশালায় আয়োজন করা হয় পরপর দুটি শো।"
+  },
+  "stat_shows_value": {
+    "EN": "5 Shows",
+    "BN": "৫টি প্রদর্শনী"
+  },
+  "stat_shows_label": {
+    "EN": "Bangladesh Shilpakala Academy, Mahila Samity, Theatre Institute",
+    "BN": "বাংলাদেশ শিল্পকলা একাডেমি, বাংলাদেশ মহিলা সমিতি ও থিয়েটার ইন্সটিটিউট চট্টগ্রাম"
+  },
+  "stat_viewers_value": {
+    "EN": "2,000+",
+    "BN": "২ হাজারেরও বেশি"
+  },
+  "stat_viewers_label": {
+    "EN": "More than 2,000 viewers",
+    "BN": "দর্শক"
+  },
+  "stat_vote_value": {
+    "EN": "⅘",
+    "BN": "৪/৫"
+  },
+  "stat_vote_label": {
+    "EN": "voted to deny men night rights",
+    "BN": "প্রতি ৫ জনে ৪ জনই পুরুষদের রাতের অধিকার দেওয়ার বিরুদ্ধে"
+  },
+  "stat_years_value": {
+    "EN": "121",
+    "BN": "১২১ বছর"
+  },
+  "stat_years_label": {
+    "EN": "years since the original story",
+    "BN": "মূল গল্পের ১২১ বছর পরের চিত্র"
+  },
+  "stat_runtime_value": {
+    "EN": "90 mins",
+    "BN": "৯০ মিনিটের"
+  },
+  "stat_runtime_label": {
+    "EN": "of spectacle",
+    "BN": "রুদ্ধশ্বাস যাত্রা"
+  },
+  "imagining_title": {
+    "EN": "Imagining Ladyland",
+    "BN": "স্বপ্নের লেডিল্যান্ড"
+  },
+  "imagining_p1": {
+    "EN": "A university engagement programme to help students of different disciplines shape their visions of feminist utopias. There are countless ways to create Ladyland and through this critical thinking design activity we generate solutions for our present day challenges.",
+    "BN": "বিশ্ববিদ্যালয় পর্যায়ের শিক্ষার্থীদের ভাবনায় নারীবাদী জগৎ কেমন—তা জানতেই এই আয়োজন। লেডিল্যান্ড নির্মাণের অসংখ্য পথ আছে। আর এই আয়োজনের মধ্য দিয়ে আমরা সেই পথগুলো নিয়েই গভীরভাবে চিন্তা করবো এবং বর্তমান সময়ের সমস্যাগুলোর সমাধানও খুঁজবো।"
+  },
+  "imagining_p2": {
+    "EN": "The invitation to imagine is also open to the general public through a running open call.",
+    "BN": "এই ভাবনার জগৎ অন্য যেকোনো সাধারণ মানুষের জন্যও উন্মুক্ত। অংশ নিতে আবেদন করে ফেলুন।"
+  },
+  "imagining_cta": {
+    "EN": "Imagining Ladyland Instagram account",
+    "BN": "ঘুরে দেখুন ইন্সটাগ্রাম অ্যাকাউন্ট"
   }
 } as const;
