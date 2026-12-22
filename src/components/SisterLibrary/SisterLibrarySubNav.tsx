@@ -1,6 +1,6 @@
 import React from "react";
 import { SisterSubPage } from "./SisterLibraryHub";
-import { Search, ArrowLeft } from "lucide-react";
+import { Search } from "lucide-react";
 
 interface SisterLibrarySubNavProps {
   currentPage: SisterSubPage;
@@ -48,48 +48,47 @@ export const SisterLibrarySubNav: React.FC<SisterLibrarySubNavProps> = ({
           ───────────────────────────────────────────────────────────── */}
       <div className="max-w-max-content-width mx-auto px-4 md:px-gutter-desktop py-2.5 sm:py-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4">
         {/* Brand & Origin Mark */}
-        <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-3 w-full sm:w-auto min-w-0">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            {/* Back to HerStory Main Site */}
-            {onGoHome && (
+        <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto min-w-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            {/* HerStory & Goethe-Institut Double Logo (links back to HerStory main site) */}
+            {onGoHome ? (
               <button
                 onClick={onGoHome}
-                className={`inline-flex items-center gap-1 min-h-[44px] min-w-[44px] px-2.5 py-1 text-xs font-label-code font-bold uppercase tracking-wider rounded-xs transition-colors cursor-pointer border shrink-0 ${
-                  isDark
-                    ? "bg-[#181b24] border-white/20 text-[#c8cde0] hover:text-white hover:border-[#ff1493]"
-                    : "bg-white border-on-surface/20 text-on-surface hover:text-[#ff1493] hover:border-[#ff1493]"
-                }`}
+                className="inline-flex items-center min-h-[44px] shrink-0 cursor-pointer transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1493] rounded-xs"
                 title="Return to HerStory Foundation Main Site"
-                aria-label="Back to HerStory Main Site"
+                aria-label="HerStory Foundation & Goethe-Institut — Back to HerStory Home"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#ff1493]" />
-                <span className="hidden sm:inline">HerStory</span>
+                <img
+                  src={
+                    isDark
+                      ? "/images/sister-library/hsf-gi-logo-dark.png"
+                      : "/images/sister-library/hsf-gi-logo.png"
+                  }
+                  alt="HerStory Foundation & Goethe-Institut"
+                  className="h-8 sm:h-9 md:h-10 w-auto object-contain block"
+                />
               </button>
+            ) : (
+              <img
+                src={
+                  isDark
+                    ? "/images/sister-library/hsf-gi-logo-dark.png"
+                    : "/images/sister-library/hsf-gi-logo.png"
+                }
+                alt="HerStory Foundation & Goethe-Institut"
+                className="h-8 sm:h-9 md:h-10 w-auto object-contain block shrink-0"
+              />
             )}
 
-            {/* HerStory & Goethe-Institut Double Logo + Sister Library Pink Logo + (Dhaka) */}
+            {/* Sister Library Pink Logo + (Dhaka) */}
             <button
               onClick={() => {
                 onNavigate("hub");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer group min-h-[44px] shrink-0"
-              aria-label="Sister Library (Dhaka) — HerStory Foundation & Goethe-Institut"
+              className="flex items-center text-left cursor-pointer group min-h-[44px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1493] rounded-xs"
+              aria-label="Sister Library (Dhaka) Overview"
             >
-              <span
-                className={`inline-flex items-center shrink-0 transition-transform group-hover:scale-[1.02] ${
-                  isDark
-                    ? "bg-[#fdf9ef] px-2 py-1 rounded-xs border border-white/15"
-                    : ""
-                }`}
-              >
-                <img
-                  src="/images/sister-library/hsf-gi-logo.png"
-                  alt="HerStory Foundation & Goethe-Institut"
-                  className="h-8 sm:h-9 md:h-10 w-auto object-contain block"
-                />
-              </span>
-
               <span className="flex items-baseline gap-1.5 sm:gap-2">
                 <img
                   src="/images/sister-library/sister-library-pink-logo.png"
@@ -107,17 +106,6 @@ export const SisterLibrarySubNav: React.FC<SisterLibrarySubNavProps> = ({
                 </span>
               </span>
             </button>
-          </div>
-
-          {/* Taped Archive Stamp */}
-          <div
-            className={`hidden lg:inline-flex items-center px-2 py-0.5 font-label-stamp text-[10px] uppercase stamp-rotate-left border shrink-0 ${
-              isDark
-                ? "bg-[#191d28] border-white/20 text-white/90"
-                : "bg-[#f1eee4] border-on-surface/20 text-on-surface"
-            }`}
-          >
-            <span>EST. 2019 • ARCHIVE</span>
           </div>
         </div>
 
