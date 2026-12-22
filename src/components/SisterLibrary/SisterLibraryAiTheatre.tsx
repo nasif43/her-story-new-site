@@ -1,6 +1,54 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Volume2, VolumeX, Play, Pause, RotateCcw } from "lucide-react";
+import { PhotoCarousel, CarouselSlide } from "../Carousel";
 import { SisterSubPage } from "./SisterLibraryHub";
+
+const AI_THEATRE_CAROUSEL_IMAGES: CarouselSlide[] = [
+  {
+    src: "/images/sister-library/ai-theatre/06-dsc5173.jpg",
+    alt: "My AI BFF live staging with projected blue cat AI companion, Shihab, and Mom",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/03-dsc5058.jpg",
+    alt: "Shihab seated on stage beneath the projected AI BFF character",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/07-dsc5325.jpg",
+    alt: "Performer interacting with a smartphone in front of the AI robot projection",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/04-dsc5105.jpg",
+    alt: "Live stage interaction during AI Theatre video call scene",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/09-dsc5477.jpg",
+    alt: "Audience member speaking into a phone during participatory forum theatre",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/08-dsc5361.jpg",
+    alt: "Audience participant standing on stage with smartphone during forum session",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/05-dsc5141.jpg",
+    alt: "Wide shot of the darkened auditorium and stage during AI Theatre performance",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/01-dsc4990.jpg",
+    alt: "Students watching and reacting during the AI Theatre performance",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/02-dsc4993.jpg",
+    alt: "Audience laughing and engaging with the live performance",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/10-dsc5490.jpg",
+    alt: "Front-row guests watching the interactive forum theatre session",
+  },
+  {
+    src: "/images/sister-library/ai-theatre/11-dsc5508.jpg",
+    alt: "Post-show smartphone interaction with guests inside the venue",
+  },
+];
 
 interface SisterLibraryAiTheatreProps {
   onBack: () => void;
@@ -251,7 +299,7 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                     <video
                       className="w-full h-full object-cover absolute inset-0 z-10"
                       src="/videos/ai-theatre-node2.mp4"
-                      poster="/images/ai-theatre-node2-poster.png"
+                      poster="/images/sister-library/ai-theatre/06-dsc5173.jpg"
                       controls
                       playsInline
                       preload="metadata"
@@ -284,6 +332,16 @@ export const SisterLibraryAiTheatre: React.FC<SisterLibraryAiTheatreProps> = ({
                 </article>
               </div>
             </div>
+          </section>
+
+          {/* Section 1.5: Performance Photo Carousel */}
+          <section className="w-full py-space-xl border-t border-white/10" id="performance-gallery">
+            <div className="mb-space-md">
+              <h2 className="font-headline-lg text-headline-lg text-surface-bright font-serif">
+                Performance Gallery
+              </h2>
+            </div>
+            <PhotoCarousel images={AI_THEATRE_CAROUSEL_IMAGES} />
           </section>
 
           {/* Section 2: Collective Covenant */}

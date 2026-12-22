@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 
 export interface CarouselSlide {
   src: string;
-  credit: string;
+  credit?: string;
   alt?: string;
   caption?: string;
 }
@@ -25,10 +25,10 @@ export const PhotoCarousel: React.FC<CarouselProps> = ({
     () =>
       images.map((item, idx) =>
         typeof item === 'string'
-          ? { src: item, credit: defaultCredit, alt: `Project Ladyland still ${idx + 1}` }
+          ? { src: item, credit: defaultCredit, alt: `Gallery photograph ${idx + 1}` }
           : {
               ...item,
-              alt: item.alt || `Project Ladyland still ${idx + 1} (${item.credit})`
+              alt: item.alt || `Gallery photograph ${idx + 1}${item.credit ? ` (${item.credit})` : ''}`
             }
       ),
     [images, defaultCredit]
@@ -84,7 +84,11 @@ export const PhotoCarousel: React.FC<CarouselProps> = ({
                 type="button"
                 className="relative block w-full h-64 md:h-80 overflow-hidden rounded-2xl cursor-pointer shadow-lg border border-white/10 group/card focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00dbe9]"
                 onClick={() => setExpandedIndex(index)}
-                aria-label={`Enlarge photo ${index + 1} — Photo Credit: ${slide.credit}`}
+                aria-label={
+                  slide.credit
+                    ? `Enlarge photo ${index + 1} — Photo Credit: ${slide.credit}`
+                    : `Enlarge photo ${index + 1}`
+                }
               >
                 <img
                   src={slide.src}
@@ -93,10 +97,12 @@ export const PhotoCarousel: React.FC<CarouselProps> = ({
                   className="absolute block top-1/2 left-1/2 w-full h-full -translate-x-1/2 -translate-y-1/2 object-cover group-hover/card:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                  <span className="text-[11px] font-space text-white/90 tracking-wide truncate bg-black/45 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/15">
-                    PC: {slide.credit}
-                  </span>
+                <div className={`absolute bottom-3 left-3 right-3 flex items-center gap-2 pointer-events-none ${slide.credit ? 'justify-between' : 'justify-end'}`}>
+                  {slide.credit && (
+                    <span className="text-[11px] font-space text-white/90 tracking-wide truncate bg-black/45 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/15">
+                      PC: {slide.credit}
+                    </span>
+                  )}
                   <span className="w-7 h-7 rounded-full bg-black/55 backdrop-blur-xs border border-white/20 flex items-center justify-center text-white/85 opacity-80 group-hover/card:opacity-100 transition-opacity shrink-0">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </span>
@@ -181,16 +187,20 @@ export const PhotoCarousel: React.FC<CarouselProps> = ({
               className="max-w-full max-h-[78vh] object-contain rounded-xl shadow-2xl"
               alt={activeSlide.alt}
             />
-            <div className="mt-4 max-w-2xl text-center space-y-1.5">
-              {activeSlide.caption && (
-                <p className="text-sm sm:text-base text-white/95 font-inter leading-relaxed">
-                  {activeSlide.caption}
-                </p>
-              )}
-              <div className="text-white/85 font-space text-xs sm:text-sm tracking-wider uppercase bg-white/10 backdrop-blur-sm px-5 py-2 rounded-full border border-white/15 inline-block">
-                Photo Credit: {activeSlide.credit}
+            {(activeSlide.caption || activeSlide.credit) && (
+              <div className="mt-4 max-w-2xl text-center space-y-1.5">
+                {activeSlide.caption && (
+                  <p className="text-sm sm:text-base text-white/95 font-inter leading-relaxed">
+                    {activeSlide.caption}
+                  </p>
+                )}
+                {activeSlide.credit && (
+                  <div className="text-white/85 font-space text-xs sm:text-sm tracking-wider uppercase bg-white/10 backdrop-blur-sm px-5 py-2 rounded-full border border-white/15 inline-block">
+                    Photo Credit: {activeSlide.credit}
+                  </div>
+                )}
               </div>
-            </div>
+            )}
           </div>
         </div>
       )}
