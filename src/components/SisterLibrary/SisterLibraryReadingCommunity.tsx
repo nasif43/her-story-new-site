@@ -1,23 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
-  Search,
-  CheckCircle2,
   BookOpen,
-  Calendar,
-  MapPin,
-  Clock,
-  Sparkles,
   ExternalLink,
-  FileText,
-  Download,
-  Layers,
-  ArrowRight,
-  QrCode,
   Users,
   Camera,
   MessageCircle,
+  X,
 } from "lucide-react";
-import { SISTER_LIBRARY_ITEMS } from "../../data/mockData";
 import { SisterSubPage } from "./SisterLibraryHub";
 
 interface SisterLibraryReadingCommunityProps {
@@ -25,82 +14,112 @@ interface SisterLibraryReadingCommunityProps {
   onNavigate: (page: SisterSubPage) => void;
 }
 
-interface ZineItem {
-  id: string;
-  code: string;
-  category: "Manifestos" | "Broadsides" | "Manuals" | "Field Notes";
-  roomStatus: string;
-  roomStatusColor: string;
-  volumeBadge: string;
-  volumeBadgeBg: string;
+interface ReadingListEntry {
+  author: string;
   title: string;
-  desc: string;
-  specs: string;
-  actionText: string;
-  imageUrl: string;
-  imageAlt: string;
 }
 
-const ZINE_ITEMS: ZineItem[] = [
+const READING_LIST_2027: ReadingListEntry[] = [
   {
-    id: "zine-1",
-    code: "ZINE-SL-084",
-    category: "Manifestos",
-    roomStatus: "2 COPIES IN ROOM",
-    roomStatusColor: "text-[#ff1493]",
-    volumeBadge: "Vol. 04",
-    volumeBadgeBg: "bg-[#ff1493] text-white",
-    title: "Kitchen Table Manifestos: Domestic Resistance",
-    desc: "A collaborative collection of essays, recipes, and strike posters interrogating unpaid reproductive labor and neighborhood kitchens as radical organizing sites.",
-    specs: "36 pages • Riso 2-color",
-    actionText: "Read Excerpt →",
-    imageUrl: "/images/pink-shelf/zine-domestic-resistance.jpg",
-    imageAlt: "Risograph zine cover featuring bold abstract feminist linework printed in scarlet red and archival navy blue ink onto thick cream recycled paper.",
+    author: "Naomi Klein & Astra Taylor",
+    title: "End Times Fascism: And the Fight for the Living World",
   },
   {
-    id: "zine-2",
-    code: "ZINE-SL-091",
-    category: "Broadsides",
-    roomStatus: "CIRCULATING",
-    roomStatusColor: "text-[#2563eb]",
-    volumeBadge: "Anthology",
-    volumeBadgeBg: "bg-[#2563eb] text-white",
-    title: "Echoes of Dissent: Feminist Poetry 1970–Present",
-    desc: "Trilingual anthology gathering radical verse from student protests, Dalit feminist tracts, and anti-authoritarian underground broadsheets.",
-    specs: "52 pages • Hand-bound",
-    actionText: "Request Copy →",
-    imageUrl: "/images/pink-shelf/zine-feminist-poetry.jpg",
-    imageAlt: "Artisanal hand-bound pamphlet with exposed singer-sewn spine stitches lying flat on an unpolished wooden library desk.",
+    author: "Naomi Watts",
+    title: "Dare I Say It: Everything I Wish I'd Known About Menopause",
   },
   {
-    id: "zine-3",
-    code: "ZINE-SL-102",
-    category: "Manifestos",
-    roomStatus: "ROOM ONLY",
-    roomStatusColor: "text-[#ea580c]",
-    volumeBadge: "Manual",
-    volumeBadgeBg: "bg-[#ea580c] text-white",
-    title: "How to Bind a Collective Memory: A Manual",
-    desc: "Step-by-step DIY guide to saddle stitching, pamphlet sewing, drum-leaf binding, and stenciling for community organizers on zero budget.",
-    specs: "24 pages • Unbleached",
-    actionText: "Download PDF →",
-    imageUrl: "/images/pink-shelf/zine-binding-memory.jpg",
-    imageAlt: "Overhead flatlay photograph of a DIY bookbinding instruction manual open on a worktable with bone folders and linen binding thread.",
+    author: "Aminder Dhaliwal",
+    title: "A Witch's Guide to Burning",
   },
   {
-    id: "zine-4",
-    code: "ZINE-SL-118",
-    category: "Broadsides",
-    roomStatus: "COMMUNITY CART",
-    roomStatusColor: "text-[#7e22ce]",
-    volumeBadge: "Dispatch",
-    volumeBadgeBg: "bg-[#7e22ce] text-white",
-    title: "Field Notes from the Travelling Cart",
-    desc: "Cartographic logs from our wheeled library's journey through public train concourses, community gardens, and textile worker neighborhoods.",
-    specs: "Accordion Fold • 18 panels",
-    actionText: "Read Excerpt →",
-    imageUrl: "/images/pink-shelf/zine-travelling-cart.jpg",
-    imageAlt: "Archival photograph of travelling zine cart and community library route coordinates across South Asian communities.",
+    author: "Aminder Dhaliwal",
+    title: "Cyclopedia Exotica",
+  },
+  {
+    author: "Karrie Fransman & Jonathan Plackett",
+    title: "Gender Swapped Greek Myths",
+  },
+  {
+    author: "Meena Kandasamy",
+    title: "Fieldwork as a Sex Object",
+  },
+  {
+    author: "Elinor Cleghorn",
+    title: "Unwell Women: Misdiagnosis and Myth in a Man-Made World",
+  },
+  {
+    author: "Claire L. Evans",
+    title: "Broad Band: The Untold Story of the Women Who Made the Internet",
+  },
+  {
+    author: "Bell Hooks",
+    title: "The Will to Change: Men, Masculinity, and Love",
+  },
+  {
+    author: "Moniza Hossain",
+    title: "Bad Things Happened Here",
+  },
+  {
+    author: "Sonya Jensen",
+    title: "Heal Your Hormones, Reclaim Yourself",
+  },
+  {
+    author: "Anne Carson",
+    title: "If Not, Winter: Fragments of Sappho",
+  },
+  {
+    author: "Anne Carson",
+    title: "The Beauty of the Husband: A Fictional Essay in 29 Tangos",
+  },
+  {
+    author: "Rumana Yasmin",
+    title: "Stories From Bengal",
+  },
+  {
+    author: "Janelle Shane",
+    title:
+      "You Look Like a Thing and I Love You: How Artificial Intelligence Works and Why It's Making the World a Weirder Place",
+  },
+  {
+    author: "Anne Carson",
+    title: "Autobiography of Red",
+  },
+  {
+    author: "Tahmima Anam",
+    title: "Uprising",
+  },
+  {
+    author: "P. Paramita (Padya Paramita)",
+    title: "Appetite",
+  },
+  {
+    author: "Yashodhara Dalmia",
+    title: "Amrita Sher-Gil: A Life",
+  },
+  {
+    author: "Nirmala Gowda Nayak",
+    title: "Menstruation, Moon, Men and More",
+  },
+  {
+    author: "Dr Emma Ross, Baz Moffat, Dr. Bella Smith",
+    title: "The Female Body Bible",
+  },
+  {
+    author: "Emily Baker White",
+    title: "Every Screen on the Planet",
+  },
+  {
+    author: "Seema Anand",
+    title: "Speak Easy",
+  },
+  {
+    author: "Niaz Zaman",
+    title: "A Different Sita",
+  },
+  {
+    author: "Niaz Zaman",
+    title: "Stories my Grandma Told Me",
   },
 ];
 
@@ -108,68 +127,42 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
   onBack,
   onNavigate,
 }) => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [zineFilter, setZineFilter] = useState("All");
-  const [borrowRequested, setBorrowRequested] = useState<string | null>(null);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [posterExpanded, setPosterExpanded] = useState(false);
 
-  const categories = [
-    "All",
-    "Feminist Theory",
-    "Art Book",
-    "Poetry",
-    "Fiction",
-    "Zine",
-  ];
-
-  const filteredBooks = SISTER_LIBRARY_ITEMS.filter((item) => {
-    const matchesSearch =
-      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.curatorNote.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory =
-      selectedCategory === "All" || item.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
-
-  const filteredZines = ZINE_ITEMS.filter((item) => {
-    if (zineFilter === "All") return true;
-    if (zineFilter === "Manifestos") return item.category === "Manifestos";
-    if (zineFilter === "Broadsides") return item.category === "Broadsides";
-    return true;
-  });
-
-  const handleBorrowRequest = (bookTitle: string) => {
-    setBorrowRequested(bookTitle);
-    setTimeout(() => setBorrowRequested(null), 4000);
-  };
-
-  const triggerNotice = (msg: string) => {
-    setActionNotice(msg);
-    setTimeout(() => setActionNotice(null), 3500);
-  };
+  useEffect(() => {
+    if (!posterExpanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPosterExpanded(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [posterExpanded]);
 
   return (
     <div className="w-full text-on-surface font-body-md animate-in fade-in duration-300 bg-[#fdf9ef]">
-      {/* Borrow Request Toast */}
-      {borrowRequested && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-[#1c1c16] text-[#fdf9ef] border-2 border-[#ff1493] p-4 rounded-xs text-center font-label-code text-xs flex items-center justify-center gap-3 w-11/12 max-w-xl shadow-[4px_4px_0px_#ff1493] animate-in fade-in slide-in-from-bottom-5">
-          <CheckCircle2 className="w-5 h-5 text-[#ff1493] shrink-0" />
-          <span>
-            <strong className="block text-[#ff1493] mb-0.5">
-              LOAN REQUEST REGISTERED
-            </strong>
-            "{borrowRequested}" has been logged in our physical ledger. Collect at the Pink Shelf in Goethe-Institut Dhaka.
-          </span>
-        </div>
-      )}
-
-      {/* Action Notice Toast */}
-      {actionNotice && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-[#1c1c16] text-[#fdf9ef] border-2 border-[#2563eb] p-4 rounded-xs text-center font-label-code text-xs flex items-center justify-center gap-3 w-11/12 max-w-md shadow-[4px_4px_0px_#2563eb] animate-in fade-in slide-in-from-bottom-5">
-          <CheckCircle2 className="w-5 h-5 text-[#2563eb] shrink-0" />
-          <span>{actionNotice}</span>
+      {/* Enlarged 2027 Reading List Poster Modal */}
+      {posterExpanded && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 sm:p-6"
+          onClick={() => setPosterExpanded(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged 2027 Reading List poster"
+        >
+          <button
+            type="button"
+            onClick={() => setPosterExpanded(false)}
+            aria-label="Close enlarged poster"
+            className="absolute top-5 right-5 text-white p-2.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <img
+            src="/images/pink-shelf/reading-list-2027.jpg"
+            alt="Sister Library Pink Shelf @ Goethe-Institut 2027 Reading List"
+            className="max-w-full max-h-[90vh] object-contain rounded-xs shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
         </div>
       )}
 
@@ -218,10 +211,10 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
               </a>
 
               <a
-                href="#catalog"
+                href="#reading-list-2027"
                 className="inline-flex items-center gap-space-xs bg-white text-[#1d2a44] border border-[#1d2a44]/30 font-label-stamp text-xs uppercase px-space-md py-space-sm shadow-[2px_2px_0px_#1d2a44] hover:bg-[#f1eee4] transition-all cursor-pointer"
               >
-                <span>Browse Lending Stacks ↓</span>
+                <span>2027 Reading List ↓</span>
               </a>
             </div>
           </div>
@@ -376,6 +369,60 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
         </section>
 
         {/* ─────────────────────────────────────────────────────────────
+            3.5. 2027 READING LIST (2-COLUMN POSTER + NUMBERED LIST)
+            ───────────────────────────────────────────────────────────── */}
+        <section className="py-space-2xl w-full border-t border-[#1d2a44]/15" id="reading-list-2027">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Poster Image */}
+            <div className="lg:col-span-5 lg:sticky lg:top-36">
+              <button
+                type="button"
+                onClick={() => setPosterExpanded(true)}
+                className="block w-full bg-[#f7f3e9] p-3 border border-[#1d2a44]/20 shadow-[5px_5px_0px_#1d2a44] cursor-zoom-in transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff1493]"
+                aria-label="Enlarge 2027 Reading List poster"
+              >
+                <img
+                  src="/images/pink-shelf/reading-list-2027.jpg"
+                  alt="Sister Library Pink Shelf @ Goethe-Institut 2027 Reading List"
+                  className="w-full h-auto object-contain block"
+                />
+              </button>
+            </div>
+
+            {/* Right Column: Numbered Reading List */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-2">
+                <h2 className="font-headline-lg text-2xl sm:text-4xl text-[#1d2a44] tracking-tight font-medium">
+                  2027 Reading List
+                </h2>
+              </div>
+
+              <ol className="divide-y divide-[#1d2a44]/12 border-t border-b border-[#1d2a44]/15">
+                {READING_LIST_2027.map((entry, idx) => (
+                  <li
+                    key={`${idx + 1}-${entry.title}`}
+                    className="py-3 flex items-baseline gap-4"
+                  >
+                    <span className="font-label-code text-xs font-bold text-[#ff1493] tabular-nums w-6 shrink-0">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 leading-snug">
+                      <span className="font-body-md text-sm sm:text-base font-medium text-[#1d2a44]">
+                        {entry.author}
+                      </span>
+                      <span className="text-[#1d2a44]/40 mx-1.5">—</span>
+                      <span className="font-serif-editorial text-sm sm:text-base italic text-[#1d2a44]/90">
+                        {entry.title}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* ─────────────────────────────────────────────────────────────
             4. COMMUNITY ARCHIVE // UNIVERSITY CHAPTER (IUB PINK SHELF)
             ───────────────────────────────────────────────────────────── */}
         <section className="py-space-2xl w-full">
@@ -424,7 +471,7 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
                   <img
                     src="/images/pink-shelf/dr-marufa.jpg"
                     alt="Dr. Marufa delivering remarks"
-                    className="w-full h-[360px] object-cover filter saturate-110"
+                    className="w-full h-64 sm:h-[360px] aspect-[4/3] sm:aspect-auto object-cover filter saturate-110"
                   />
                 </div>
                 <p className="font-label-code text-xs text-on-surface-variant pt-space-3xs font-medium">
@@ -437,7 +484,7 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
                   <img
                     src="/images/pink-shelf/niaz-zareen.jpg"
                     alt="Prof. Niaz Zaman and Zareen Mahmud Hosein"
-                    className="w-full h-[360px] object-cover filter saturate-110"
+                    className="w-full h-64 sm:h-[360px] aspect-[4/3] sm:aspect-auto object-cover filter saturate-110"
                   />
                 </div>
                 <p className="font-label-code text-xs text-on-surface-variant pt-space-3xs font-medium">
@@ -459,7 +506,7 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
                 <div className="flex flex-col gap-space-xs">
-                  <div className="relative h-[320px] overflow-hidden bg-[#1d2a44] shadow-[3px_3px_0px_#1d2a44] border border-[#1d2a44]">
+                  <div className="relative h-60 sm:h-[320px] aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#1d2a44] shadow-[3px_3px_0px_#1d2a44] border border-[#1d2a44]">
                     <img
                       src="/images/pink-shelf/niaz-zaman.jpg"
                       alt="Prof. Niaz Zaman"
@@ -472,7 +519,7 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
                 </div>
 
                 <div className="flex flex-col gap-space-xs">
-                  <div className="relative h-[320px] overflow-hidden bg-[#1d2a44] shadow-[3px_3px_0px_#1d2a44] border border-[#1d2a44]">
+                  <div className="relative h-60 sm:h-[320px] aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#1d2a44] shadow-[3px_3px_0px_#1d2a44] border border-[#1d2a44]">
                     <img
                       src="/images/pink-shelf/khurshida-jahan.jpg"
                       alt="Ms. Khurshida Jahan"
@@ -485,7 +532,7 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
                 </div>
 
                 <div className="flex flex-col gap-space-xs">
-                  <div className="relative h-[320px] overflow-hidden bg-[#1d2a44] shadow-[3px_3px_0px_#1d2a44] border border-[#1d2a44]">
+                  <div className="relative h-60 sm:h-[320px] aspect-[4/3] sm:aspect-auto overflow-hidden bg-[#1d2a44] shadow-[3px_3px_0px_#1d2a44] border border-[#1d2a44]">
                     <img
                       src="/images/pink-shelf/humayun-kabir.jpg"
                       alt="Mr. Humayun Kabir"
@@ -533,190 +580,6 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* ─────────────────────────────────────────────────────────────
-            6. PHYSICAL LENDING CATALOG & BOOK SEARCH
-            ───────────────────────────────────────────────────────────── */}
-        <section className="py-space-3xl border-b border-on-surface/20" id="catalog">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-4">
-            <div>
-              <div className="flex items-center space-x-space-xs mb-space-2xs">
-                <span className="px-space-xs py-space-3xs bg-[#ff1493] text-white font-label-stamp text-xs uppercase font-bold shadow-[2px_2px_0px_#1d2a44]">
-                  Physical Lending Catalog
-                </span>
-                <span className="font-label-code text-label-code text-outline uppercase font-medium">
-                  / Stacks Available in Dhaka
-                </span>
-              </div>
-              <h2 className="font-headline-lg text-2xl sm:text-4xl text-[#1d2a44] font-serif">
-                Browse the Circulating Stacks
-              </h2>
-              <p className="font-body-md text-sm text-on-surface-variant max-w-xl mt-space-2xs">
-                Every title is available for loan without commercial membership or security deposits. Browse, request, and collect directly from the Pink Shelf.
-              </p>
-            </div>
-
-            {/* Quick Search */}
-            <div className="relative w-full md:w-80">
-              <input
-                type="text"
-                placeholder="Search catalog by title, author, or tag..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border-2 border-on-surface bg-white text-on-surface font-body-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#ff1493] block-shadow-sm"
-              />
-              <Search className="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2" />
-            </div>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2 mb-space-xl">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 font-label-code text-xs uppercase font-bold tracking-wider transition-all cursor-pointer border ${
-                  selectedCategory === cat
-                    ? "bg-[#ff1493] text-white border-on-surface shadow-[2px_2px_0px_#1d2a44]"
-                    : "bg-white text-on-surface border-on-surface/30 hover:bg-[#f1eee4]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Catalog Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBooks.slice(0, 9).map((book) => (
-              <div
-                key={book.id}
-                className="bg-white border-2 border-on-surface p-space-md block-shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform"
-              >
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-space-xs">
-                    <span className="px-2 py-0.5 bg-[#f1eee4] text-[#1d2a44] font-label-stamp text-[10px] font-bold border border-[#1d2a44]/20 uppercase">
-                      {book.category}
-                    </span>
-                    <span className="font-label-code text-[11px] text-[#ff1493] font-bold">
-                      {book.condition}
-                    </span>
-                  </div>
-
-                  <h3 className="font-headline-sm text-lg text-[#1d2a44] font-serif font-bold mb-1">
-                    {book.title}
-                  </h3>
-                  <p className="font-label-code text-xs text-on-surface-variant mb-space-xs">
-                    By {book.author}
-                  </p>
-                  <p className="font-body-sm text-xs text-on-surface-variant line-clamp-3 mb-space-sm">
-                    {book.curatorNote}
-                  </p>
-                </div>
-
-                <div className="pt-space-xs border-t border-on-surface/15 flex justify-between items-center font-label-code text-xs">
-                  <span className="text-on-surface-variant">{book.donatedBy || "Sister Library Archive"}</span>
-                  <button
-                    onClick={() => handleBorrowRequest(book.title)}
-                    className="text-[#ff1493] font-bold hover:underline cursor-pointer"
-                  >
-                    Borrow Book →
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ─────────────────────────────────────────────────────────────
-            7. PUBLICATIONS & RISOGRAPH PRINTS (PRESS CATALOG)
-            ───────────────────────────────────────────────────────────── */}
-        <section className="py-space-3xl border-b border-on-surface/20" id="zines">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-4">
-            <div>
-              <div className="flex items-center space-x-space-xs mb-space-2xs">
-                <span className="px-space-xs py-space-3xs bg-[#1d2a44] text-white font-label-stamp text-xs uppercase font-bold shadow-[2px_2px_0px_#ff1493]">
-                  Press Catalog
-                </span>
-                <span className="font-label-code text-label-code text-outline uppercase font-medium">
-                  / Physical Editions &amp; Broadsides
-                </span>
-              </div>
-              <h2 className="font-headline-lg text-2xl sm:text-4xl text-[#1d2a44] font-serif">
-                Publications &amp; The Risograph Press
-              </h2>
-              <p className="font-body-md text-sm text-on-surface-variant mt-space-2xs max-w-xl">
-                Hand-printed, self-published, and distributed on unbleached newsprint. Available for reading room loans, trade, or community circulation.
-              </p>
-            </div>
-
-            {/* Filter Tabs */}
-            <div className="flex space-x-space-sm font-label-code text-xs flex-wrap gap-2">
-              {["All", "Manifestos", "Broadsides"].map((filter) => (
-                <button
-                  key={filter}
-                  onClick={() => setZineFilter(filter)}
-                  className={`px-3 py-1.5 border transition-colors cursor-pointer font-bold ${
-                    zineFilter === filter
-                      ? "border-on-surface bg-[#ff1493] text-white shadow-[2px_2px_0px_#1c1c16]"
-                      : "border-on-surface/30 bg-white text-on-surface hover:bg-[#f1eee4]"
-                  }`}
-                >
-                  {filter === "All" ? "All Prints (142)" : filter}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredZines.map((zine) => (
-              <article
-                key={zine.id}
-                className="bg-white border-2 border-on-surface p-space-md flex flex-col justify-between block-shadow-sm hover:-translate-y-1 transition-transform group"
-              >
-                <div>
-                  <div className="flex justify-between items-center text-outline font-label-stamp text-[11px] border-b border-on-surface/15 pb-space-2xs mb-space-sm">
-                    <span>{zine.code}</span>
-                    <span className={`font-bold ${zine.roomStatusColor}`}>
-                      {zine.roomStatus}
-                    </span>
-                  </div>
-
-                  <div className="h-56 bg-surface-container border border-on-surface/20 mb-space-sm overflow-hidden relative">
-                    <img
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      src={zine.imageUrl}
-                      alt={zine.imageAlt}
-                    />
-                    <span
-                      className={`absolute top-2 right-2 px-space-xs py-space-3xs font-label-stamp text-[10px] uppercase font-bold ${zine.volumeBadgeBg}`}
-                    >
-                      {zine.volumeBadge}
-                    </span>
-                  </div>
-
-                  <h3 className="font-title-editorial text-base text-[#1d2a44] font-bold mb-space-2xs leading-snug">
-                    {zine.title}
-                  </h3>
-
-                  <p className="font-body-sm text-xs text-on-surface-variant line-clamp-3 mb-space-md">
-                    {zine.desc}
-                  </p>
-                </div>
-
-                <div className="pt-space-sm border-t border-on-surface/15 flex justify-between items-center font-label-code text-xs">
-                  <span className="text-on-surface-variant">{zine.specs}</span>
-                  <button
-                    onClick={() => triggerNotice(`Archival item ${zine.code} selected. Excerpt loaded.`)}
-                    className="text-[#ff1493] hover:underline font-bold cursor-pointer"
-                  >
-                    {zine.actionText}
-                  </button>
-                </div>
-              </article>
-            ))}
           </div>
         </section>
       </main>
