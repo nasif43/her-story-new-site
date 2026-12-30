@@ -239,22 +239,18 @@ export const SisterLibraryReadingCommunity: React.FC<SisterLibraryReadingCommuni
             </div>
 
             {/* Main Showcase Photograph */}
-            <div className="relative w-full overflow-hidden bg-[#1d2a44] shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] border border-[#1d2a44]">
-              <img
-                src="/images/pink-shelf/pink-shelf-hero.jpg"
-                alt="Sister Library Pink Shelf loaded with colorful feminist literature, handmade zines, posters, and reading room armchairs"
-                className="w-full h-auto max-h-[640px] object-cover filter saturate-110"
-              />
-              {/* Live Stamped Tag Overlay */}
-              <div className="absolute bottom-4 left-4 bg-white/95 p-space-sm shadow-[3px_3px_0px_#ff1493] backdrop-blur-sm max-w-sm hidden sm:flex flex-col gap-1 border border-[#1d2a44]/20">
-                <span className="font-label-stamp text-xs text-[#ff1493] uppercase font-bold">
-                  Reading list 2026
-                </span>
-                <p className="font-body-sm text-xs text-[#1d2a44] leading-snug">
-                  Sister Library Reading List composed in partnership with our beloved Bookworm
-                </p>
+            <figure className="space-y-space-xs">
+              <div className="relative w-full overflow-hidden bg-[#1d2a44] shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] border border-[#1d2a44]">
+                <img
+                  src="/images/pink-shelf/aqui-thami-dhaka.jpg"
+                  alt="Aqui Thami, Founder of Sister Library at the foundation of the Dhaka branch at the Goethe-Institut in Dhaka"
+                  className="w-full h-auto sm:aspect-[16/10] sm:max-h-[680px] object-cover object-[center_40%] block"
+                />
               </div>
-            </div>
+              <figcaption className="font-label-code text-xs sm:text-sm text-[#1d2a44] pt-space-3xs font-medium">
+                Aqui Thami, Founder of Sister Library at the foundation of the Dhaka branch at the Goethe-Institut in Dhaka
+              </figcaption>
+            </figure>
           </div>
         </section>
 
